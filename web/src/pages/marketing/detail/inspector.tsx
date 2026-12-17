@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
@@ -296,7 +297,7 @@ export function ReverseInspector({
                   {shot.start}–{shot.end}s
                 </span>
                 <span>
-                  {shot.shotSize} · {shot.camera}
+                  {displayLabel(shot.shotSize)} · {displayLabel(shot.camera)}
                 </span>
                 {shot.isOpening3s && <StatusPill tone="warning">前 3 秒</StatusPill>}
               </div>
@@ -552,7 +553,7 @@ export function ScriptInspector({
                         {shot.start}–{shot.end}s
                       </span>
                       <span>
-                        {shot.shot} · {shot.camera}
+                        {displayLabel(shot.shot)} · {displayLabel(shot.camera)}
                       </span>
                       {shot.refShot !== null && (
                         <button

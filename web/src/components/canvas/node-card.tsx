@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { useState, type ReactNode } from "react";
 import { Handle, Position, type HandleProps } from "@xyflow/react";
 import { Plus } from "lucide-react";
@@ -208,7 +209,7 @@ function NodeTitle({ title, onRename }: { title: string; onRename?: (label: stri
       }}
       className={cn("truncate", onRename && "pointer-events-auto cursor-text")}
     >
-      {title}
+      {dramaLabel(title)}
     </span>
   );
 }
@@ -265,7 +266,7 @@ export function NodeCard({
     // 透视只在倾斜时才有，静止的节点不做 3D 变换、不占独立合成层
     <motion.div style={{ transformPerspective, rotateX, rotateY, scale, opacity }}>
       <BaseNode
-        aria-label={title}
+        aria-label={dramaLabel(title)}
         className={cn("group/node", width === undefined && "w-xl", className)}
         style={width === undefined ? undefined : { width }}
       >

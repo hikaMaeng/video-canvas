@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 
 import { useDirectorStore } from "@/store/director";
 import type { DirectorScene } from "@/types";
@@ -19,6 +19,11 @@ const store = () => useDirectorStore.getState();
 beforeEach(() => {
   store().reset();
   store().open("node1", scene());
+});
+
+// Do not leave an active camera for subsequent canvas tests in the same process.
+afterEach(() => {
+  store().reset();
 });
 
 describe("打开与关闭", () => {

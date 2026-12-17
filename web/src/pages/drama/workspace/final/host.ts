@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import type { AssetDto } from "@/api/asset/type";
 import type { DramaClipHost, Segment, Timeline } from "@/api/drama/type";
 import type {
@@ -119,7 +120,7 @@ export function canvasTab(
   const items: MediaItem[] = (media ?? []).map((item) => ({
     id: `asset:${item.assetId}`,
     type: item.kind,
-    title: item.label || "未命名",
+    title: dramaLabel(item.label) || "未命名",
     subtitle: assetSubtitle(item.kind, null),
     thumbUrl: thumbUrlOf(item.url, item.kind),
     aspect: "square",

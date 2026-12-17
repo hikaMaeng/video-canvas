@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { Fragment } from "react";
 import { AudioLines, Box, Grid2x2, Image as ImageIcon, User, X } from "lucide-react";
 
@@ -30,7 +31,9 @@ function Chip({ view }: { view: RefView }) {
           <Icon className="size-3.5" />
         )}
       </span>
-      <span className={cn("max-w-32 truncate", dead && "line-through")}>{view.label}</span>
+      <span className={cn("max-w-32 truncate", dead && "line-through")}>
+        {dramaLabel(view.label)}
+      </span>
       {view.state === "audio" && (
         <AudioLines className="text-muted-foreground size-3.5" aria-label="参考音频" />
       )}
@@ -205,7 +208,7 @@ export function RefsBar() {
             <Fragment key={view.id}>
               <Chip view={view} />
               {view.voice === "used" && voice?.mode === "audio" && voice.src && (
-                <VoiceChip label={view.label} name={voice.name} src={voice.src} />
+                <VoiceChip label={dramaLabel(view.label)} name={voice.name} src={voice.src} />
               )}
             </Fragment>
           );

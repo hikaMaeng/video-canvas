@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { useAgentHighlight } from "@/store/agent-highlight";
 import { memo, useCallback, useEffect, useRef } from "react";
 import {
@@ -86,7 +87,7 @@ function GroupTitle({ id, label }: { id: string; label: string }) {
           onPointerDown={(event) => event.stopPropagation()}
         />
       ) : (
-        <span className="truncate">{label}</span>
+        <span className="truncate">{dramaLabel(label)}</span>
       )}
     </div>
   );

@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import type { AuditItem, AuditModule, ListAuditParams } from "@/api/admin/logs/type";
 import type {
   ListUsageParams,
@@ -844,8 +845,9 @@ export function taskSubline(item: TaskLike, now: number): string {
   } else if (FAILED_LIKE.includes(item.status)) {
     const credit = creditSentence(item);
     if (item.status === "failed" && item.error_message) {
-      parts.push(item.error_message);
-      if (!item.error_message.includes(credit)) parts.push(credit);
+      const reason = taskFailureText(item.error_message, { refundShown: true });
+      parts.push(reason);
+      if (!reason.includes(credit)) parts.push(credit);
     } else {
       if (item.status === "expired") parts.push("等太久没出结果");
       parts.push(credit);
@@ -892,7 +894,7 @@ export function taskVerdict(item: TaskLike, now: number): TaskVerdict {
       return {
         tone: "danger",
         title: "生成失败",
-        sub: item.error_message || "积分已退回",
+        sub: item.error_message ? taskFailureText(item.error_message) : "积分已退回",
         pulse: false,
       };
     case "expired":
@@ -1097,7 +1099,7 @@ export function kindTagView(kind: string): {
 
 /** 状态格第二行：失败写用户文案，超时写原因，其余留空 */
 export function statusDetail(item: Pick<TaskLike, "status" | "error_message">): string {
-  if (item.status === "failed") return item.error_message;
+  if (item.status === "failed") return taskFailureText(item.error_message, { refundShown: true });
   if (item.status === "expired") return "等太久没出结果";
   return "";
 }

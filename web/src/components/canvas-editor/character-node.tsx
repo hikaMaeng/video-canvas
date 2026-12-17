@@ -1,3 +1,4 @@
+import { dramaLook } from "@/utils/drama/asset-labels";
 import { useEffect } from "react";
 import { Position, useReactFlow } from "@xyflow/react";
 import { toast } from "sonner";
@@ -123,8 +124,8 @@ function SharedCharacterNode({ data }: { data: CanvasNodeData }) {
           <CharacterExtraImages extras={character.extras} />
         </div>
         <div className="flex items-center justify-between gap-1.5 px-2.5 pt-2 pb-2.5 text-xs">
-          <b className="truncate text-[13px]" title={character.look}>
-            {character.look}
+          <b className="truncate text-[13px]" title={dramaLook(character.look)}>
+            {dramaLook(character.look)}
           </b>
           <SharedDetailsButton data={data} label="查看角色" />
         </div>
@@ -447,8 +448,8 @@ function CharacterNodeBody({
         </div>
 
         <div className="flex items-center gap-1.5 px-2.5 pt-2 pb-2.5 text-xs">
-          <b className="max-w-28 truncate text-[13px]" title={character.look}>
-            {character.look}
+          <b className="max-w-28 truncate text-[13px]" title={dramaLook(character.look)}>
+            {dramaLook(character.look)}
           </b>
           {view.tag && (
             <span

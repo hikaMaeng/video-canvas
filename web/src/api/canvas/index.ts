@@ -94,7 +94,7 @@ export const getCanvasList = async (
  */
 export const createCanvas = async (data: CreateCanvasDto = {}) => {
   const payload = {
-    title: data.title?.trim() || "未命名画布",
+    title: data.title?.trim() || "제목 없는 캔버스",
     payload_json: data.graph ?? EMPTY_CANVAS_GRAPH,
   };
   const canvas = await service.post<BackendCanvasProjectDto>("/canvas", payload);

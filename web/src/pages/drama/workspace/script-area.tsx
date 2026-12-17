@@ -1,3 +1,4 @@
+import { episodePreview } from "@/utils/drama/episode-preview";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { useEffect, useRef, useState } from "react";
 import { ScriptCanvas } from "./script-canvas";
@@ -17,6 +18,7 @@ import { MAX_JOB_EPISODES, nextStep, showEmptyScript } from "@/utils/drama/episo
 import type { ScriptDoc } from "@/utils/drama/stages";
 
 import { useWorkspace } from "./context";
+import { episodeHeading } from "./workspace-text";
 import { DocEditor } from "./doc-editor";
 import { ScriptsDialog } from "./scripts-dialog";
 import { EmptyScript, EpisodeMeta, type MetaField } from "./episode-meta";
@@ -216,7 +218,7 @@ export function EpisodeDoc({
       >
         <div className="flex items-center gap-2">
           <h2 className="font-display min-w-0 truncate text-[22px] font-black tracking-wide">
-            第 {no} 集 · {summary.title}
+            {episodeHeading(no, summary.title)}
           </h2>
           {summary.locked && (
             <span className="bg-status-warning/15 text-status-warning inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs">
@@ -290,7 +292,7 @@ export function EpisodeDoc({
           <div className="bg-paper text-paper-foreground ring-border font-display relative mt-4 rounded-t-md rounded-b-[20px] px-[clamp(20px,7vw,88px)] pt-16 pb-24 text-[16px] leading-[2.05] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ring-1">
             <DocEditor
               key={`ep${no}`}
-              value={episode.scriptMd}
+              value={episodePreview(episode.scriptMd)}
               revision={episode.revision}
               editable={false}
               isConflict={isRevisionConflict}

@@ -69,6 +69,8 @@ import {
 } from "@/utils/drama/start-settings";
 import { pickVideoModel } from "@/utils/drama/video-models";
 import { isCurrentPreset, PROMPT_STEPS } from "@/utils/drama/prompts";
+import { sourceSignals, sourceIssue } from "@/utils/drama/source-labels";
+import { displayLabel } from "@/utils/korean";
 
 import { useSourceEstimate } from "./use-source-estimate";
 
@@ -415,7 +417,7 @@ export function StartBody({
   };
 
   const basis = [
-    pre.kindSignals && `依据：${pre.kindSignals}`,
+    pre.kindSignals && sourceSignals(pre.kindSignals),
     form.kind === "novel" && "先改编成剧本",
     script && (pre.unitKind === "episode" ? "按原分集直接导入" : "未找到分集标记，将按场次切集"),
   ].filter(Boolean);
@@ -491,7 +493,7 @@ export function StartBody({
                     </summary>
                     <ul className="grid gap-0.5 pt-1">
                       {pre.issues.map((issue) => (
-                        <li key={`${issue.kind}-${issue.message}`}>{issue.message}</li>
+                        <li key={`${issue.kind}-${issue.message}`}>{sourceIssue(issue)}</li>
                       ))}
                     </ul>
                   </details>
@@ -551,7 +553,7 @@ export function StartBody({
             <div className="flex flex-wrap gap-2">
               <ChipPopover
                 variant="field"
-                label={genreName || "题材"}
+                label={displayLabel(genreName) || "题材"}
                 set={!!form.genre}
                 width="w-80"
               >
@@ -568,7 +570,7 @@ export function StartBody({
               </ChipPopover>
               <ChipPopover
                 variant="field"
-                label={styleName}
+                label={displayLabel(styleName)}
                 width="w-[46rem] max-w-[92vw] max-h-[min(70vh,560px)] overflow-y-auto"
               >
                 {() => (

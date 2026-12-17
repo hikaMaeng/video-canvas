@@ -34,11 +34,11 @@ export const MEDIA_LABEL: Record<StepMedia, string> = {
 };
 
 /** 提示词拼接顺序（协议层固定，方法层替换） */
-const PROMPT_ORDER = `## 本步职责        ← 协议
-## 输入            ← 协议（变量 JSON + 多模态附件）
-## 方法            ← 方法层（内置正文，或【写作方法：技能 vN】<skill>…</skill>）
-## 输出格式        ← 协议（由 Schema 生成）
-## 校验规则        ← 协议`;
+const PROMPT_ORDER = `## 단계별 역할
+## 입력 (변수 JSON과 멀티모달 첨부 파일)
+## 처리 방법 (기본 지침 또는 선택한 스킬 버전)
+## 출력 형식 (스키마에서 생성)
+## 검증 규칙`;
 
 /** 小节：标题 + 内容 */
 function Section({

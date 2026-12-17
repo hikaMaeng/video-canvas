@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useEffect, useState, type ReactNode } from "react";
 import { Copy, Pencil, Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -98,12 +99,14 @@ function PresetTable({
               <TableRow key={row.id}>
                 <TableCell className="h-14 min-w-32 px-3 py-3 whitespace-normal font-medium">
                   <div className="flex max-w-64 flex-wrap items-center gap-1.5">
-                    <span className="min-w-0 wrap-anywhere">{row.name}</span>
+                    <span className="min-w-0 wrap-anywhere">
+                      {row.updated_by ? row.name : displayLabel(row.name)}
+                    </span>
                     {isDefault && <Tag tone="info">默认</Tag>}
                   </div>
                 </TableCell>
                 <TableCell className="text-muted-foreground min-w-32 max-w-72 px-3 py-3 text-xs wrap-anywhere whitespace-normal">
-                  {row.description || "—"}
+                  {(row.updated_by ? row.description : displayLabel(row.description ?? "")) || "—"}
                 </TableCell>
                 <TableCell className="px-3 py-3">
                   <StatusLabel tone={enabled ? "success" : "neutral"}>
@@ -117,19 +120,25 @@ function PresetTable({
                 <TableCell className="px-3 py-3">
                   <div className="flex items-center justify-end gap-1">
                     {available && (
-                      <RowIconAction label="编辑" target={row.name} onClick={() => onEdit({ row })}>
+                      <RowIconAction
+                        label="编辑"
+                        target={row.updated_by ? row.name : displayLabel(row.name)}
+                        onClick={() => onEdit({ row })}
+                      >
                         <Pencil />
                       </RowIconAction>
                     )}
                     <RowIconAction
                       label="复制"
-                      target={row.name}
+                      target={row.updated_by ? row.name : displayLabel(row.name)}
                       onClick={() => onEdit({ row, copy: true })}
                     >
                       <Copy />
                     </RowIconAction>
                     {available && !isDefault && (
-                      <RowMoreMenu label={`${row.name}的更多操作`}>
+                      <RowMoreMenu
+                        label={`${row.updated_by ? row.name : displayLabel(row.name)}的更多操作`}
+                      >
                         {enabled && (
                           <DropdownMenuItem onClick={() => onAction(row, "default")}>
                             设为默认
@@ -204,10 +213,10 @@ export default function DramaPresetsPage() {
     if (!group) return;
     const current = group.items.find((item) => item.id === group.default_id);
     void confirm({
-      title: `${actions[action]}「${row.name}」`,
+      title: `${actions[action]}「${row.updated_by ? row.name : displayLabel(row.name)}」`,
       description:
         action === "default"
-          ? `默认项：${current?.name ?? "—"} → ${row.name}。新项目将预选它，已建项目不变。`
+          ? `默认项：${current?.name ?? "—"} → ${row.updated_by ? row.name : displayLabel(row.name)}。新项目将预选它，已建项目不变。`
           : action === "enable"
             ? "启用后，创作者可以选用这条提示词。"
             : "创作者不能再新选这条提示词，已建项目仍可沿用其快照。",

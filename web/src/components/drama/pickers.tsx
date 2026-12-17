@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useState, type ReactNode } from "react";
 import { Check, ChevronDown, Pencil } from "lucide-react";
 
@@ -162,7 +163,7 @@ export function GenreList({
             active={value === genre.key || value === genre.name}
             onClick={() => onPick(genre.key)}
           >
-            {genre.name}
+            {displayLabel(genre.name)}
           </OptionRow>
         ))}
       </div>
@@ -197,7 +198,7 @@ export function StyleGrid({
             key={style.key}
             type="button"
             aria-pressed={value === style.key}
-            title={style.prompt}
+            title={displayLabel(style.prompt)}
             onClick={() => onPick(style.key)}
             className={cn(
               "focus-visible:ring-ring/50 group flex flex-col gap-1 rounded-lg p-1 text-left text-xs outline-none focus-visible:ring-2",
@@ -209,7 +210,7 @@ export function StyleGrid({
               {style.previewUrl && (
                 <img
                   src={style.previewUrl}
-                  alt={`${style.name}风格预览`}
+                  alt={`${displayLabel(style.name)}风格预览`}
                   width={640}
                   height={400}
                   loading="lazy"
@@ -218,7 +219,7 @@ export function StyleGrid({
                 />
               )}
             </DramaPoster>
-            <span className="truncate px-0.5">{style.name}</span>
+            <span className="truncate px-0.5">{displayLabel(style.name)}</span>
           </button>
         ))}
         <button

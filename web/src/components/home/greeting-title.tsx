@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 
 /** 标题里带琥珀流光的词 */
-const HIGHLIGHT = "创作";
+const HIGHLIGHT = "만들";
 
 /** 每个字入场时从下方升起的距离（px） */
 const RISE = 8;
@@ -16,9 +16,9 @@ const RISE = 8;
  */
 export function GreetingTitle({ hello }: { hello: string }) {
   const reduced = useReducedMotion();
-  const lead = [...`${hello}，今天想要`];
+  const lead = [...`${hello}! 무엇을 `];
   const tail = [...HIGHLIGHT];
-  const end = [..."什么？"];
+  const end = [..."까요?"];
 
   /** 第 index 个节拍的入场参数 */
   const enter = (index: number) => ({
@@ -29,12 +29,12 @@ export function GreetingTitle({ hello }: { hello: string }) {
 
   return (
     <h1
-      aria-label={`${hello}，今天想要${HIGHLIGHT}什么？`}
+      aria-label={`${hello}! 무엇을 ${HIGHLIGHT}까요?`}
       className="font-display text-[26px] font-black tracking-wide md:text-[34px]"
     >
       <span aria-hidden>
         {lead.map((char, i) => (
-          <motion.span key={`lead-${i}`} className="inline-block" {...enter(i)}>
+          <motion.span key={`lead-${i}`} className="inline-block whitespace-pre" {...enter(i)}>
             {char}
           </motion.span>
         ))}
@@ -44,7 +44,7 @@ export function GreetingTitle({ hello }: { hello: string }) {
         {end.map((char, i) => (
           <motion.span
             key={`end-${i}`}
-            className="inline-block"
+            className="inline-block whitespace-pre"
             {...enter(lead.length + tail.length + i)}
           >
             {char}

@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import {
   createContext,
   useCallback,
@@ -231,7 +232,7 @@ function ChipBody({ node, live }: { node: NodeViewProps["node"]; live: ChipLive 
   const isCharacter = live?.kind === "character";
   const gone = !live || !(refs?.linkedIds.has(id) ?? true);
   const lit = refs?.highlight === id;
-  const label = (isCharacter ? characterDisplayName(live) : live?.label) || saved;
+  const label = dramaLabel((isCharacter ? characterDisplayName(live) : live?.label) || saved);
   const src = live?.src;
   const mediaType = isCharacter ? "image" : live?.mediaType;
   // 悬停放大（设计稿 10.1）：已断开、文本、音频、没产出的不弹
@@ -293,6 +294,8 @@ function PresetChip({ node, editor, getPos, extension }: NodeViewProps) {
   const refs = usePromptRefs();
   const Icon = PRESET_ICON[kind] ?? Box;
   const label = preset?.name ?? String(node.attrs.label ?? "");
+  // The preset body is a model instruction. Keep it out of the Korean hover label.
+  const preview = preset && !/\p{Script=Han}/u.test(preset.prompt) ? preset.prompt : "";
   const clickable = !!extension.options.clickable && !!refs;
 
   const open = (event: ReactMouseEvent<HTMLElement>) => {
@@ -312,7 +315,7 @@ function PresetChip({ node, editor, getPos, extension }: NodeViewProps) {
       data-preset={`${kind}/${id}`}
       title={
         preset
-          ? `「${label}」${preset.prompt.slice(0, 80)}${preset.prompt.length > 80 ? "…" : ""}${clickable ? "（点击替换）" : ""}`
+          ? `「${label}」${preview.slice(0, 80)}${preview.length > 80 ? "…" : ""}${clickable ? "（点击替换）" : ""}`
           : "这个预设已不存在，发送时按普通文字处理"
       }
       onClick={open}
@@ -419,7 +422,7 @@ function MentionMenu({
         <span className="bg-foreground/10 size-7 shrink-0 overflow-hidden rounded-md">
           <RefThumb source={entry.source} />
         </span>
-        <span className="min-w-0 flex-1 truncate">{entry.source.label}</span>
+        <span className="min-w-0 flex-1 truncate">{dramaLabel(entry.source.label)}</span>
         {!entry.linked && !plain && (
           <span className="text-muted-foreground flex shrink-0 items-center gap-0.5 text-[11px]">
             <Link2 className="size-3" />
@@ -613,7 +616,10 @@ export function PromptEditor({
     if (!menu || !mention) return [];
     const { linked, canvas } = mention.list();
     const query = menu.query.toLowerCase();
-    const match = (source: RefSource) => !query || source.label.toLowerCase().includes(query);
+    const match = (source: RefSource) =>
+      !query ||
+      source.label.toLowerCase().includes(query) ||
+      dramaLabel(source.label).toLowerCase().includes(query);
     return [
       ...linked.filter(match).map((source) => ({ source, linked: true })),
       ...canvas.filter(match).map((source) => ({ source, linked: false })),

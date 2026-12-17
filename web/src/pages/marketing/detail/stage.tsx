@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleX, Download, Film, Loader2, Play, RotateCcw } from "lucide-react";
 
@@ -120,7 +121,9 @@ function ScriptState({
       <StateCard>
         <CircleX className="text-destructive size-7" />
         <b>出片失败</b>
-        <span className="text-muted-foreground">{script.error || "原因未知"}</span>
+        <span className="text-muted-foreground">
+          {script.error ? taskFailureText(script.error) : "原因未知"}
+        </span>
         <TaskIdTag id={failedTaskRef(script)} />
         {renderButton("重试", <RotateCcw className="size-4" />)}
       </StateCard>
@@ -296,7 +299,13 @@ export function Stage({
             round.status === "failed" ? "text-destructive" : "text-muted-foreground",
           )}
         />
-        <b>{round.status === "failed" ? round.error || "写脚本失败" : "已取消"}</b>
+        <b>
+          {round.status === "failed"
+            ? round.error
+              ? taskFailureText(round.error, { refundShown: true })
+              : "写脚本失败"
+            : "已取消"}
+        </b>
         <span className="text-muted-foreground">积分已退回</span>
         {round.status === "failed" && failedStep && (
           <button

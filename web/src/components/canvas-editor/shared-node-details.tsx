@@ -1,3 +1,5 @@
+import { displayLabel } from "@/utils/korean";
+import { dramaLook, dramaLabel } from "@/utils/drama/asset-labels";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -62,7 +64,7 @@ export function SharedNodeDetails({
         onDoubleClick={(event) => event.stopPropagation()}
       >
         <DialogHeader>
-          <DialogTitle>{data.label}</DialogTitle>
+          <DialogTitle>{dramaLabel(data.label)}</DialogTitle>
         </DialogHeader>
         {outputs.length > 1 && (
           <label className="flex items-center gap-2">
@@ -90,7 +92,7 @@ export function SharedNodeDetails({
         {character && (
           <div className="space-y-2">
             <strong>
-              {character.name} · {character.look}
+              {character.name} · {dramaLook(character.look)}
             </strong>
             <p className="whitespace-pre-wrap">{character.description}</p>
             {character.voicePrompt && (
@@ -212,13 +214,18 @@ function SharedShotRow({ shot, number }: { shot: StoryboardShot; number: number 
       <td className="w-28 p-2">
         {imageSrc && <SharedMedia key={imageSrc} src={imageSrc} kind="image" />}
       </td>
-      {[shot.shot, shot.camera, shot.scene, shot.action, shot.dialogue, `${shot.duration} 秒`].map(
-        (value, column) => (
-          <td key={column} className="p-2 whitespace-pre-wrap">
-            {value || "—"}
-          </td>
-        ),
-      )}
+      {[
+        displayLabel(shot.shot),
+        displayLabel(shot.camera),
+        shot.scene,
+        shot.action,
+        shot.dialogue,
+        `${shot.duration} 秒`,
+      ].map((value, column) => (
+        <td key={column} className="p-2 whitespace-pre-wrap">
+          {value || "—"}
+        </td>
+      ))}
       <td className="w-36 p-2">
         {video?.phase === "done" && <SharedMedia key={video.src} src={video.src} kind="video" />}
       </td>

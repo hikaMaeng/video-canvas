@@ -33,7 +33,7 @@ function chineseNumber(n: number): string {
 }
 
 /** 末尾的「 副本」「 副本二」「 副本十一」：复制副本时先去掉，免得叠成「副本 副本」 */
-const COPY_SUFFIX = /\s副本[一二三四五六七八九十\d]*$/;
+const COPY_SUFFIX = /\s(?:副本[一二三四五六七八九十\d]*|복사본(?: \d+)?)$/;
 
 /** 底名 + 后缀，总长超了先截底名，保住后缀 */
 function withSuffix(base: string, suffix: string) {
@@ -48,7 +48,13 @@ function withSuffix(base: string, suffix: string) {
  * @param existing 画布上已有的名字
  * @param count 复制几份
  */
-export function copyLabels(label: string, existing: Iterable<string>, count: number): string[] {
+export function copyLabels(
+  label: string,
+  existing: Iterable<string>,
+  count: number,
+  locale = "zh-CN",
+): string[] {
+  const korean = locale === "ko-KR";
   const base = label.replace(COPY_SUFFIX, "") || label;
   const used = new Set(existing);
   const out: string[] = [];
@@ -58,9 +64,9 @@ export function copyLabels(label: string, existing: Iterable<string>, count: num
     out.push(name);
     return true;
   };
-  if (count === 1 && take(withSuffix(base, " 副本"))) return out;
+  if (count === 1 && take(withSuffix(base, korean ? " 복사본" : " 副本"))) return out;
   for (let n = count === 1 ? 2 : 1; out.length < count; n++)
-    take(withSuffix(base, ` 副本${chineseNumber(n)}`));
+    take(withSuffix(base, korean ? ` 복사본 ${n}` : ` 副本${chineseNumber(n)}`));
   return out;
 }
 

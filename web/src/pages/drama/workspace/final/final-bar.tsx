@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { episodeHeading } from "../workspace-text";
 import {
   ChevronDown,
   CircleHelp,
@@ -68,7 +69,7 @@ export function FinalBar({
   return (
     <div className="flex min-h-14 items-center gap-2.5 px-6 py-2.5">
       <h2 className="font-display truncate text-[17px] font-bold tracking-wide">
-        第 {no} 集 · {title}
+        {episodeHeading(no, title)}
       </h2>
       {save === "error" && !readOnly && (
         <button

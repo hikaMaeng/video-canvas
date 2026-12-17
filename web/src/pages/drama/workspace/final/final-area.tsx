@@ -17,6 +17,7 @@ import type { WorkspaceStage } from "@/utils/drama/stages";
 import { composeReason } from "@/utils/drama/timeline";
 
 import { useCompose } from "../../use-compose";
+import { episodeHeading, workspaceMessage } from "../workspace-text";
 import { useWorkspace } from "../context";
 
 import { ExportDialog } from "./export-dialog";
@@ -137,7 +138,9 @@ export function FinalArea({
     const job = jobs.find((item) => item.id === phase.jobId);
     if (job && (job.status === "failed" || job.status === "canceled")) {
       const message =
-        job.status === "canceled" ? "合成已取消" : job.errorMessage || "合成失败，请重试";
+        job.status === "canceled"
+          ? "合成已取消"
+          : workspaceMessage(job.errorMessage) || "합성에 실패했습니다. 다시 시도해 주세요.";
       setPhase({ kind: "failed", at: "composing", message });
       return;
     }
@@ -338,7 +341,7 @@ export function FinalArea({
       <ExportDialog
         open={exportOpen}
         onOpenChange={setExportOpen}
-        title={`第 ${no} 集 · ${episode.title}`}
+        title={episodeHeading(no, episode.title)}
         phase={phase}
         composeProgress={running?.progress ?? (phase.kind === "composing" ? 0 : 100)}
         summary={exportSummary}

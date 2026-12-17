@@ -31,7 +31,8 @@ export function candidateLabel(candidate: TrialCandidate | StepBinding): string 
 /** 绑定的展示名；没有绑定（null）按内置 */
 export function bindingLabel(binding: StepBinding | string | null | undefined): string {
   if (!binding) return "内置方法";
-  if (typeof binding === "string") return binding;
+  if (typeof binding === "string")
+    return binding === "内置方法" ? candidateLabel({ source: "builtin" }) : binding;
   return candidateLabel(binding);
 }
 
@@ -102,7 +103,7 @@ export function candidateOfHistory(
 ): TrialCandidate | null {
   if (!value) return { source: "builtin" };
   if (typeof value !== "string") return value;
-  if (value === "内置方法") return { source: "builtin" };
+  if (value === "内置方法" || value === "기본 방식") return { source: "builtin" };
   const match = /^(.+) v(\d+)$/.exec(value);
   return match ? { source: "skill", skill_name: match[1], version: Number(match[2]) } : null;
 }

@@ -24,6 +24,8 @@ import { CreditsPill } from "@/components/canvas-workbench/canvas-account-toolba
 import { CUSTOM_STYLE_KEY } from "@/utils/drama/options";
 import type { StageHints, WorkspaceStage } from "@/utils/drama/stages";
 
+import { displayLabel } from "@/utils/korean";
+import { workspaceTitle } from "./workspace-text";
 import { useWorkspace } from "./context";
 import { TaskPill } from "./job-bar";
 import { StageTabs } from "./stage-tabs";
@@ -48,28 +50,29 @@ const SAVE_LABEL: Record<SaveSummary, { text: string; icon: React.ReactNode; ton
 /** 项目名：失焦或回车保存，空名恢复原名 */
 function TitleInput() {
   const { drama, patch, reportSave } = useWorkspace();
-  const [value, setValue] = useState(drama.title);
+  const title = workspaceTitle(drama.title);
+  const [value, setValue] = useState(title);
   const lastRemote = useRef(drama.title);
   // 服务端名字变了（别处改的）且自己没在编辑：跟着换
   useEffect(() => {
     if (drama.title !== lastRemote.current) {
       lastRemote.current = drama.title;
-      setValue(drama.title);
+      setValue(title);
     }
-  }, [drama.title]);
+  }, [drama.title, title]);
 
   const commit = () => {
     const next = value.trim();
     if (!next) {
-      setValue(drama.title);
+      setValue(title);
       return;
     }
-    if (next === drama.title) return;
+    if (next === title) return;
     reportSave("title", "saving");
     patch({ title: next })
       .then(() => reportSave("title", "saved"))
       .catch(() => {
-        setValue(drama.title);
+        setValue(title);
         reportSave("title", "saved");
       });
   };
@@ -84,7 +87,7 @@ function TitleInput() {
       onKeyDown={(event) => {
         if (event.key === "Enter") event.currentTarget.blur();
         if (event.key === "Escape") {
-          setValue(drama.title);
+          setValue(title);
           event.currentTarget.blur();
         }
       }}
@@ -104,7 +107,7 @@ function ProjectSettings({ onSettings }: { onSettings: () => void }) {
   const style =
     drama.styleKey === CUSTOM_STYLE_KEY
       ? "自定义画风"
-      : (styles.find((item) => item.key === drama.styleKey)?.name ?? "画风");
+      : displayLabel(styles.find((item) => item.key === drama.styleKey)?.name ?? "화풍");
   const item = "flex h-8 items-center gap-1.5 px-3 text-[13px] whitespace-nowrap";
   return (
     <ChromePill className="mr-1 max-xl:hidden">
@@ -178,7 +181,11 @@ export function Topbar({
           >
             <ArrowLeft />
           </Button>
-          {shared ? <strong className="truncate">{drama.title}</strong> : <TitleInput />}
+          {shared ? (
+            <strong className="truncate">{workspaceTitle(drama.title)}</strong>
+          ) : (
+            <TitleInput />
+          )}
           <span
             role="status"
             className={cn(
@@ -198,7 +205,7 @@ export function Topbar({
                 if (
                   !(await confirm({
                     title: "退出这部短剧的共享？",
-                    description: drama.title,
+                    description: workspaceTitle(drama.title),
                     confirmLabel: "退出共享",
                   }))
                 )

@@ -32,13 +32,14 @@ export function validateEmail(value: string): string | null {
 }
 
 /**
- * 校验用户名：3 到 64 个字符，首尾空格不计入
+ * 校验用户名：不含 @，3 到 64 个字符，首尾空格不计入
  * @param value 用户名输入
  * @returns 错误文案；通过返回 null
  */
 export function validateUsername(value: string): string | null {
   const length = [...value.trim()].length;
   if (length === 0) return "请输入用户名";
+  if (value.includes("@")) return "用户名不能包含 @，邮箱请填在下一栏";
   if (length < 3) return "用户名至少 3 个字符";
   if (length > 64) return "用户名最多 64 个字符";
   return null;
@@ -98,9 +99,12 @@ export function validateRegisterForm(values: RegisterValues, needCode: boolean):
   if (username) errors.username = username;
   const email = validateEmail(values.email);
   if (email) errors.email = email;
+  else if ([...values.email.trim()].length > 128) errors.email = "邮箱最多 128 个字符";
   if (needCode && !/^\d{6}$/.test(values.code.trim())) errors.code = "请输入 6 位数字验证码";
   const password = validatePassword(values.password, values.username);
   if (password) errors.password = password;
+  /** 注册请求另有 min=8 的字符数限制，短的多字节密码也会被拒绝。 */
+  else if ([...values.password].length < 8) errors.password = "注册密码至少 8 个字符";
   const confirm = validateConfirm(values.password, values.confirm);
   if (confirm) errors.confirm = confirm;
   return errors;

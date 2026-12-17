@@ -1,3 +1,4 @@
+import { dramaLabel, dramaLook } from "@/utils/drama/asset-labels";
 import type { CanvasNodeData, FlowNode, NodeDrama } from "@/types";
 import { activeOutputIdOf, readOutputs } from "@/utils/canvas/outputs";
 import { characterImageUploaded } from "@/utils/characters/node-character";
@@ -100,7 +101,11 @@ export function assetStatusOf(data: CanvasNodeData, ctx: StatusContext = {}): As
 }
 
 /** 节点列表转资产项；组、导演台略过 */
-export function toAssetItems(nodes: readonly FlowNode[], ctx: StatusContext = {}): AssetItem[] {
+export function toAssetItems(
+  nodes: readonly FlowNode[],
+  ctx: StatusContext = {},
+  locale = "zh-CN",
+): AssetItem[] {
   const items: AssetItem[] = [];
   for (const node of nodes) {
     if (node.type === "group") continue;
@@ -120,8 +125,8 @@ export function toAssetItems(nodes: readonly FlowNode[], ctx: StatusContext = {}
     items.push({
       id: node.id,
       type,
-      name: data.drama?.name?.trim() || data.label,
-      look: data.drama?.look?.trim() ?? "",
+      name: dramaLabel(data.drama?.name?.trim() || data.label, locale),
+      look: dramaLook(data.drama?.look?.trim() ?? "", locale),
       label: data.label,
       episodes: assetEpisodesOf(data),
       status: assetStatusOf(data, ctx),

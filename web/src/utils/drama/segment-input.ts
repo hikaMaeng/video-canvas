@@ -331,9 +331,11 @@ export function planSegmentInput(args: {
   const built = buildTaskInput(buildCaps, params, bindings, op, links);
   let shownLine = line;
   if (h3Reference && op !== "omni") {
+    /** This is a validation message. The prompt field on the input itself stays untouched. */
+    const message =
+      "这份 H3 转写稿是全参考写法，要带参考图生成；这次没有可带入的参考图，请先生成资产图，或重新转写";
     built.errors = {
-      prompt:
-        "这份 H3 转写稿是全参考写法，要带参考图生成；这次没有可带入的参考图，请先生成资产图，或重新转写",
+      prompt: message,
       ...built.errors,
     };
   } else if (h3Reference && typeof built.input.prompt === "string") {

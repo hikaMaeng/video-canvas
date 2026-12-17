@@ -23,6 +23,8 @@ export function ModelMenu({
   support = anyModel,
   summary,
   kindName,
+  emptyHint,
+  emptyLabel,
   variant = "bar",
   size,
   prefix,
@@ -40,6 +42,8 @@ export function ModelMenu({
   summary?: (info: ModelInfo) => string;
   /** 模型种类名，用于空状态文案，如「视频」「图片」 */
   kindName: string;
+  emptyHint?: string;
+  emptyLabel?: string;
   variant?: "chip" | "bar" | "chrome" | "field";
   size?: "default" | "lg";
   /** 胶囊文字前缀，如「人物」 */
@@ -53,7 +57,11 @@ export function ModelMenu({
   const shown = model ?? fallback;
   const name =
     shown?.label ??
-    (defaultLabel && !loading ? defaultLabel : loading ? "加载模型…" : `没有可用的${kindName}模型`);
+    (defaultLabel && !loading
+      ? defaultLabel
+      : loading
+        ? "加载模型…"
+        : (emptyLabel ?? `没有可用的${kindName}模型`));
   return (
     <ChipPopover
       variant={variant}
@@ -81,9 +89,9 @@ export function ModelMenu({
               <span className="min-w-0 flex-1 truncate">{defaultLabel}</span>
             </OptionRow>
           )}
-          {models.length === 0 && (
+          {(models.length === 0 || (emptyHint && !models.some((m) => support(m).ok))) && (
             <div className="text-muted-foreground px-2 py-3 text-sm">
-              {loading ? "加载中…" : `暂无可用的${kindName}模型`}
+              {loading ? "加载中…" : (emptyHint ?? `暂无可用的${kindName}模型`)}
             </div>
           )}
           {models.map((info) => {

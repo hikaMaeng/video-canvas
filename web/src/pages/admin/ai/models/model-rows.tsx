@@ -20,7 +20,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { HEALTH_UI_TONE, MODEL_STATUS_LABEL, MODEL_STATUS_TONE } from "@/utils/admin/health";
+import {
+  healthReason,
+  HEALTH_UI_TONE,
+  MODEL_STATUS_LABEL,
+  MODEL_STATUS_TONE,
+} from "@/utils/admin/health";
 import { reorderKeepsGroups } from "@/utils/admin/model-list";
 
 import { KindTag } from "../kind";
@@ -72,7 +77,9 @@ function StatusCell({
                 : "text-muted-foreground",
             )}
           >
-            {health.status === "offline" ? `上线前要处理：${health.reason}` : health.reason}
+            {health.status === "offline"
+              ? `활성화 전 확인 · ${healthReason(health.reason)}`
+              : healthReason(health.reason)}
           </span>
         )}
       </div>

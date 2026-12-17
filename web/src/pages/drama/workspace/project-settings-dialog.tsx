@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useRemoteModels } from "@/hooks/use-models";
+import { displayLabel } from "@/utils/korean";
 import { useDramaStyles } from "@/hooks/use-drama-styles";
 import { useModelSwitchStore } from "@/store/drama-model-switch";
 import { pickBoardModel } from "@/utils/drama/board-input";
@@ -88,11 +89,16 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 function ProjectStyleSummary() {
   const { drama } = useWorkspace();
   const { genres, styles } = useDramaStyles();
-  const genre = genres.find((item) => item.key === drama.genre)?.name || drama.genre || "不指定";
+  const genre =
+    displayLabel(genres.find((item) => item.key === drama.genre)?.name ?? "") ||
+    drama.genre ||
+    "不指定";
   const style =
     drama.styleKey === CUSTOM_STYLE_KEY
       ? ["自定义画风", drama.styleCustom].filter(Boolean).join(" · ")
-      : styles.find((item) => item.key === drama.styleKey)?.name || drama.styleKey || "未设置";
+      : displayLabel(styles.find((item) => item.key === drama.styleKey)?.name ?? "") ||
+        drama.styleKey ||
+        "未设置";
   const duration =
     (drama.unitsTotal > 0 && secondsLock(drama.sourceKind || null, drama).label) ||
     (drama.episodeSeconds > 0

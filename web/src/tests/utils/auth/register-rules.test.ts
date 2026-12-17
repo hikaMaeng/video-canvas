@@ -82,6 +82,23 @@ describe("整表校验", () => {
     password: "secret12",
     confirm: "secret12",
   };
+  test("拒绝自动填入用户名栏的邮箱，修正用户名后保留邮箱", () => {
+    for (const username of [ok.email, "a@b", "@test"]) {
+      const errors = validateRegisterForm({ ...ok, username }, false);
+      expect(errors.username).toContain("@");
+      expect(errors.email).toBeUndefined();
+    }
+    expect(validateRegisterForm({ ...ok, username: "한글이름" }, false)).toEqual({});
+  });
+  test("注册接口要求至少 8 个字符，邮箱最多 128 字符", () => {
+    const password = "가나다라마바사";
+    expect(
+      validateRegisterForm({ ...ok, password, confirm: password }, false).password,
+    ).toBeTruthy();
+    expect(
+      validateRegisterForm({ ...ok, email: "a".repeat(123) + "@x.com" }, false).email,
+    ).toBeTruthy();
+  });
   test("需要验证码时，验证码必须是 6 位数字", () => {
     expect(hasRegisterErrors(validateRegisterForm(ok, true))).toBe(false);
     expect(validateRegisterForm({ ...ok, code: "12345" }, true).code).toBeTruthy();

@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
+import { episodeTitle } from "../workspace-text";
 
 import { getUnit } from "@/api/drama";
 import type { DramaUnit } from "@/api/drama/type";
@@ -76,7 +77,9 @@ export function SourcePane({
       ) : (
         units.map((unit) => (
           <section key={unit.no} className="mb-6 last:mb-0">
-            <h3 className="font-display mb-2 text-[15px] font-bold">{unit.title}</h3>
+            <h3 className="font-display mb-2 text-[15px] font-bold">
+              {episodeTitle(unit.no, unit.title)}
+            </h3>
             {(unit.text ?? "")
               .split(/\n+/)
               .filter(Boolean)

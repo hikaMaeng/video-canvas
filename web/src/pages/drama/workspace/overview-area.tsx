@@ -1,3 +1,4 @@
+import { episodeTitle, workspaceTitle } from "./workspace-text";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
@@ -146,7 +147,7 @@ function MatrixRow({
         <span className="text-muted-foreground w-5 font-mono text-xs font-semibold">
           {String(episode.no).padStart(2, "0")}
         </span>
-        <span className="truncate text-[13px]">{episode.title}</span>
+        <span className="truncate text-[13px]">{episodeTitle(episode.no, episode.title)}</span>
       </button>
       {COLUMNS.map(({ key, label }) => (
         <Cell
@@ -345,7 +346,7 @@ export function OverviewArea({
             {drama.ratio || "比例未定"} · {drama.episodeSeconds} 秒 / 集
           </div>
           <h1 className="font-display text-[clamp(34px,4.4vw,56px)] leading-[1.05] font-black tracking-wide">
-            {drama.title}
+            {workspaceTitle(drama.title)}
           </h1>
           {synopsis && (
             <p className="text-muted-foreground max-w-[48ch] text-[15px]">

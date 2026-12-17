@@ -526,7 +526,7 @@ function AssetList({ items }: { items: AssetItem[] }) {
                   ui.filter.kind === "none"
                     ? "未分类"
                     : ui.filter.kind === "episode"
-                      ? `出现在第 ${ui.filter.no} 集`
+                      ? `${ui.filter.no}화에 등장`
                       : "全集出现"
                 }
                 onCreate={createNew}

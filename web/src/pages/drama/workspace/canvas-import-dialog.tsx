@@ -29,6 +29,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/utils/requests/request";
 
 import { useWorkspace } from "./context";
+import { episodeTitle } from "./workspace-text";
 
 const ALL_CONTENT: DramaImportContent[] = ["script", "assets", "media", "timeline"];
 const MAX_TITLE_LENGTH = 255;
@@ -270,7 +271,7 @@ function ImportBody({
                     key={episode.no}
                     size="sm"
                     aria-pressed={scope.episodes.includes(episode.no)}
-                    title={episode.title}
+                    title={episodeTitle(episode.no, episode.title)}
                     variant={scope.episodes.includes(episode.no) ? "default" : "outline"}
                     onClick={() => toggleEpisode(episode.no)}
                   >

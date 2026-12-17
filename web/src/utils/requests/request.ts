@@ -1,3 +1,5 @@
+import { koreanMetadata } from "../korean";
+import { errorText } from "./error-text";
 import axios from "axios";
 import { toast } from "sonner";
 import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from "axios";
@@ -68,7 +70,7 @@ const reject = (error: ApiError, silent = false) => {
   if (!silent) {
     // 有的错误能给用户一个出路（积分不足 → 去充值）：动作由业务模块注册，这里只查表
     const action = getErrorAction(error.code);
-    toast.error(error.message, {
+    toast.error(errorText(error.code, error.message), {
       id: `api:${error.code}`,
       action: action ? { label: action.label, onClick: action.onClick } : undefined,
     });
@@ -177,7 +179,9 @@ instance.interceptors.response.use(
       );
     }
 
-    return response.data.data;
+    return response.config.method?.toLowerCase() === "get"
+      ? koreanMetadata(response.config.url, response.data.data)
+      : response.data.data;
   },
   (error: unknown) => {
     // 调用方主动取消（AbortController）不是出错：原样抛回去，不记日志、不弹提示

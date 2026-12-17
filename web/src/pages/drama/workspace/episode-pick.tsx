@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { episodeTitle } from "./workspace-text";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Check, Lock } from "lucide-react";
 
@@ -90,7 +91,9 @@ export function EpisodeGrid({
                     ) : null}
                   </span>
                   <span className="text-muted-foreground tabular-nums">{option.no}.</span>
-                  <span className="min-w-0 flex-1 truncate">{option.title}</span>
+                  <span className="min-w-0 flex-1 truncate">
+                    {episodeTitle(option.no, option.title)}
+                  </span>
                   {option.hasScript && !option.disabled && (
                     <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-1.5 text-[10px] leading-4">
                       已有剧本

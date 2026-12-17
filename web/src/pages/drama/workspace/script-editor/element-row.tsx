@@ -13,7 +13,7 @@ const PLACEHOLDER: Partial<Record<ScriptElementType, string>> = {
   dialogue: "台词",
   transition: "切至：",
   subtitle: "字幕内容",
-  shot: "空镜画面",
+  shot: "풍경 장면",
   note: "备注，只有你看得到",
 };
 
@@ -28,7 +28,7 @@ const TEXT_CLASS: Partial<Record<ScriptElementType, string>> = {
   dialogue: "pl-11",
   transition: "mt-3 text-right text-[14px] font-bold tracking-[0.2em] text-muted-foreground",
   subtitle: "my-3 text-center font-bold tracking-[0.2em] text-muted-foreground",
-  shot: "pl-[22px] not-empty:before:font-sans not-empty:before:text-[13px] not-empty:before:text-muted-foreground not-empty:before:content-['空镜　']",
+  shot: "pl-[22px] not-empty:before:font-sans not-empty:before:text-[13px] not-empty:before:text-muted-foreground not-empty:before:content-['풍경_']",
   note: "my-1.5 rounded-none border-l-2 border-[oklch(0.76_0.12_305/0.3)] pl-3.5 font-sans text-[13px] leading-[1.8] text-[oklch(0.76_0.12_305)]",
 };
 

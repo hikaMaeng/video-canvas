@@ -188,6 +188,8 @@ export function MarketingComposer({ project }: { project?: Project }) {
           support={composer.support}
           summary={modelSummary}
           kindName="视频"
+          emptyLabel="지원 영상 모델 없음"
+          emptyHint="상품과 모델 사진을 함께 참조할 수 있는 영상 모델(omni)이 필요합니다."
           variant="bar"
           title="写完脚本后出片用的视频模型"
         />

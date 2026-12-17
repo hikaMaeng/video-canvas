@@ -190,9 +190,9 @@ export default function Login() {
         </span>
         <WordSwapTitle
           className={cn(
-            "mt-5 text-center text-[clamp(40px,5.8vw,78px)] leading-[1.06] font-semibold tracking-[-0.035em] [text-shadow:0_2px_30px_oklch(0_0_0/0.35)]",
+            "mt-5 text-center text-[clamp(26px,5.4vw,74px)] leading-[1.16] break-keep font-semibold tracking-[-0.035em] [text-shadow:0_2px_30px_oklch(0_0_0/0.35)]",
             "transition-transform duration-[440ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-            cardOpen && "-translate-y-3 scale-[0.86]",
+            cardOpen && "-translate-y-3 scale-[0.86] [@media(max-height:799px)]:invisible",
           )}
         />
         <p

@@ -135,7 +135,7 @@ function BulkCreditDialog({
   };
 
   const onEnter = (event: React.KeyboardEvent) => {
-    if (event.key !== "Enter") return;
+    if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229) return;
     event.preventDefault();
     void submit();
   };

@@ -2,6 +2,7 @@ import service from "@/utils/requests/service";
 import { CanvasCover } from "@/components/home/canvas-cover";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { workspaceTitle } from "./workspace/workspace-text";
 import { canvasSharing, dramaSharing, type SharedDrama } from "@/api/drama/share";
 import { Button } from "@/components/ui/button";
 
@@ -104,7 +105,7 @@ export function SharedDramaList({
           className="border-border hover:bg-chrome-hover grid min-w-0 gap-2 rounded-xl border p-5"
         >
           {canvas && <SharedCover key={item.cover_asset} item={item} />}
-          <strong className="truncate">{item.title}</strong>
+          <strong className="truncate">{canvas ? item.title : workspaceTitle(item.title)}</strong>
           <span className="text-muted-foreground text-sm">
             {canvas && item.role === "editor" ? "可协作编辑" : "仅可查看"}
           </span>

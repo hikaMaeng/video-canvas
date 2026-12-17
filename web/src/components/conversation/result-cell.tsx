@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import { useState } from "react";
 import { CircleAlert, Download, ImagePlus, Music, Play, RotateCw } from "lucide-react";
 
@@ -100,7 +101,7 @@ export function ResultCell({
         <div className={cn(PLACEHOLDER, size)} style={frame}>
           <div className="grid justify-items-center">
             <CircleAlert className="mb-1 size-4" />
-            提交失败：{cell.message}
+            提交失败：{taskFailureText(cell.message)}
             {retry}
           </div>
         </div>

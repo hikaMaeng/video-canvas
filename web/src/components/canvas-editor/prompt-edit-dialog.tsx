@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
 
@@ -61,7 +62,7 @@ export function PromptEditDialog({
           <DialogHeader className="border-chrome-border flex-row items-center gap-3 border-b py-3.5 pr-4 pl-5">
             <div className="flex min-w-0 flex-1 flex-col">
               <DialogTitle className="truncate text-[15px] leading-5 font-semibold">
-                {title}
+                {dramaLabel(title)}
               </DialogTitle>
               <DialogDescription className="text-muted-foreground text-xs leading-4">
                 提示词与生成设置

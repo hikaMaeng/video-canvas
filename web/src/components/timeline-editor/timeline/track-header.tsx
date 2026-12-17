@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
+import { trackDisplayName } from "../track-name";
 import type { EditorTrack } from "../types";
 import { HEAD_WIDTH } from "./layout";
 
@@ -96,6 +97,7 @@ export function TrackHeader({
   onGenerate,
   onRemove,
 }: TrackHeaderProps) {
+  const name = trackDisplayName(track);
   const main = track.kind === "main";
   const showHide = track.kind === "overlay" || track.kind === "text";
   const showMute = track.kind !== "text";
@@ -112,8 +114,8 @@ export function TrackHeader({
       >
         {badge}
       </span>
-      <span className="flex min-w-0 flex-1 items-center gap-1 truncate text-xs" title={track.name}>
-        {track.name}
+      <span className="flex min-w-0 flex-1 items-center gap-1 truncate text-xs" title={name}>
+        {name}
         {main && <Magnet className="text-primary size-3 shrink-0" aria-label="首尾相接" />}
       </span>
       {track.kind === "text" && (

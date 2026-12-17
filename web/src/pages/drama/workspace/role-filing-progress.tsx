@@ -10,6 +10,7 @@ import { DURATION, EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { AssetItem } from "@/utils/drama/assets";
 import { roleFilingProgress, ROLE_FILING_LABEL } from "@/utils/drama/role-filing";
+import { workspaceMessage } from "./workspace-text";
 import { FilingViewToggle, filingImageGrid, type FilingView } from "./role-filing-view";
 
 const filters = ["all", "pending", "attention", "active"] as const;
@@ -141,7 +142,7 @@ function FilingImageDetail({
         ))}
       </ul>
       {row.state === "attention" && reason && (
-        <p className="text-destructive text-sm break-all">{reason}</p>
+        <p className="text-destructive text-sm break-all">{workspaceMessage(reason)}</p>
       )}
       <div className="flex flex-wrap gap-2">
         {humanId && row.state !== "unfiled" && onHuman && (

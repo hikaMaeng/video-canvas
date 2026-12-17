@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import { useCallback, useMemo, useState } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { useNodesData, useReactFlow } from "@xyflow/react";
@@ -211,7 +212,8 @@ function PendingTile({ title }: { title: string }) {
 }
 
 /** 生成失败的格：原因 + 积分已退回，不可点；失败任务不进历史，关掉弹窗再开、或下一批开始后就不显示了 */
-function FailedTile({ message }: { message: string }) {
+function FailedTile({ message: raw }: { message: string }) {
+  const message = taskFailureText(raw, { refundShown: true });
   return (
     <div
       aria-label={`生成失败：${message}`}

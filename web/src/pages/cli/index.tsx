@@ -49,43 +49,43 @@ export default function CLIPage() {
 vc skill install`;
   const uninstall = `npm uninstall -g ${CLI_NPM_PACKAGE}`;
 
-  const login = `# 打印用户码并自动打开浏览器，在网页上点「允许」
+  const login = `# 브라우저가 열리면 터미널에 표시된 코드를 확인하고 허용하세요.
 vc login --base ${apiBase}
 
-# 站点地址随凭据一起保存，之后不用再带 --base
+# 사이트 주소를 저장하므로 다음부터는 --base를 생략할 수 있습니다.
 vc whoami`;
 
-  const basics = `# 项目：找到 / 看结构 / 新建（新建需在终端输入 yes）
+  const basics = `# 캔버스 조회와 생성. 새로 만들려면 터미널에 yes를 입력하세요.
 vc canvas list
-vc canvas get <画布编号>
-vc canvas graph <画布编号> -o 画布.json
-vc canvas create --title "新项目"
+vc canvas get <캔버스번호>
+vc canvas graph <캔버스번호> -o canvas.json
+vc canvas create --title "새 프로젝트"
 
-# 素材：看模型与余额，提交生成并等结果
+# 모델과 잔액을 확인한 뒤 생성을 요청하고 결과를 기다립니다.
 vc model list --kind image
 vc credits
-vc generate image --model <模型key> --prompt "…" --canvas <画布编号> --node <节点id> --wait
+vc generate image --model <모델키> --prompt "…" --canvas <캔버스번호> --node <노드ID> --wait
 
-# 画布：改节点（需确认）/ 整图写回
-vc canvas node add <画布编号> --kind script --label "旁白" --text "第一句"
-vc canvas save <画布编号> --payload 画布.json --revision 3
+# 노드를 추가하거나 전체 그래프를 저장합니다.
+vc canvas node add <캔버스번호> --kind script --label "내레이션" --text "첫 문장"
+vc canvas save <캔버스번호> --payload canvas.json --revision 3
 
-# 复杂操作交给画布里的 Agent：它挑模型、接参考图，要花钱或不可逆时停下来等你确认
-vc agent run <画布编号> --message "把 S03 重做成 10 秒视频" --watch
-vc agent approve <审批编号> --items 0,1`;
+# 에이전트가 모델과 참조 이미지를 선택합니다. 비용이 들거나 되돌릴 수 없는 작업은 승인 후 진행합니다.
+vc agent run <캔버스번호> --message "S03 장면을 10초 영상으로 다시 만들어 줘" --watch
+vc agent approve <승인번호> --items 0,1`;
 
-  const tasks = `vc task get <任务ID>                  # 查一次生成任务
-vc task wait <任务ID> --timeout 600   # 阻塞到出结果；超时是退出码 3，任务仍在跑`;
+  const tasks = `vc task get <작업ID>                  # 생성 상태를 한 번 확인합니다.
+vc task wait <작업ID> --timeout 600   # 최대 600초 기다립니다. 종료 코드가 3이면 서버에서 작업을 계속합니다.`;
 
-  const scripting = `vc canvas list --json    # 一行 JSON：{ok,data} / {ok:false,error}
-# 退出码：0 成功 · 1 业务或网络错误 · 2 用法错误 · 3 等待超时 · 4 确认被取消`;
+  const scripting = `vc canvas list --json    # 한 줄 JSON 출력 {ok,data} / {ok:false,error}
+# 종료 코드 0 성공 · 1 요청 또는 네트워크 오류 · 2 사용법 오류 · 3 시간 초과 · 4 승인 취소`;
 
   // 技能随 npm 包一起装下来；一键脚本最后一步就是 vc skill install，手动装 npm 包时自己执行一次
-  const skill = `# 装进 Claude Code；已装 Codex 的也一并装。升级 CLI 后再执行一次
+  const skill = `# Claude Code와 설치된 Codex에 스킬을 추가합니다. CLI 업데이트 후 다시 실행하세요.
 vc skill install
 
-# 其它助手：指定它的技能目录
-vc skill install --to <技能目录>`;
+# 다른 도구를 쓸 때는 스킬 폴더를 지정하세요.
+vc skill install --to <스킬폴더>`;
 
   return (
     <DataPage>

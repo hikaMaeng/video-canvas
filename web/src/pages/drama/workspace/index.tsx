@@ -25,6 +25,7 @@ import { ScriptArea } from "./script-area";
 import { StudioArea } from "./studio-area";
 import { Topbar } from "./topbar";
 import { useWorkspaceNav } from "./use-nav";
+import { workspaceTitle } from "./workspace-text";
 import { withLoader } from "./with-loader";
 import { useDramaWorkspace, type DramaWorkspace } from "./use-workspace";
 
@@ -53,7 +54,8 @@ function Workspace({ id, viewer }: { id: string; viewer: boolean }) {
   const [revealed, setRevealed] = useState(false);
   const onLoaderDone = useCallback(() => setRevealed(true), []);
 
-  usePageTitle(formatPageTitle(drama?.title, "短剧工作室"));
+  const title = drama ? workspaceTitle(drama.title) : undefined;
+  usePageTitle(formatPageTitle(title, "短剧工作室"));
   useComposeNotices(id);
 
   const value = useMemo<DramaWorkspace | null>(
@@ -115,8 +117,8 @@ function Workspace({ id, viewer }: { id: string; viewer: boolean }) {
       icon={<Logo size={56} animated />}
       plainIcon
       title="连镜"
-      subtitle={drama ? `正在打开「${drama.title}」` : "正在打开短剧"}
-      label={drama ? `正在打开短剧「${drama.title}」` : "正在打开短剧"}
+      subtitle={drama ? `‘${title}’을 열고 있습니다.` : "正在打开短剧"}
+      label={drama ? `숏드라마 ‘${title}’ 열기` : "正在打开短剧"}
       ready={!!value}
       onOpen={noop}
       onDone={onLoaderDone}

@@ -97,10 +97,10 @@ export function useUserActions(options: {
       const delta = result.available - before;
       const message =
         body.mode === "set"
-          ? `已将 ${user.username} 的可用积分设为 ${result.available}`
+          ? `${user.username}님의 잔액을 ${result.available}크레딧으로 설정했습니다.`
           : delta >= 0
-            ? `已为 ${user.username} 增加 ${delta} 积分`
-            : `已为 ${user.username} 扣减 ${-delta} 积分`;
+            ? `${user.username}님에게 ${delta}크레딧을 지급했습니다.`
+            : `${user.username}님의 크레딧을 ${-delta}개 차감했습니다.`;
       const undo = creditUndoRequest(delta, body.note);
       toast.success(message, {
         duration: UNDO_MS,
@@ -115,7 +115,9 @@ export function useUserActions(options: {
                   available: back.available,
                 });
                 refresh(user.id);
-                toast(`已撤销，${user.username} 可用积分恢复为 ${back.available}`);
+                toast(
+                  `조정을 취소했습니다. ${user.username}님의 잔액은 ${back.available}크레딧입니다.`,
+                );
               })
               .catch(() => undefined);
           },

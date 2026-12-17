@@ -121,7 +121,7 @@ export function OpsEditor({
               key={op}
               className={cn("border-b last:border-0", !ops.includes(op) && "opacity-40")}
             >
-              <td className="w-24 py-1.5 font-medium">{OP_LABEL[op]}</td>
+              <td className="w-36 py-1.5 pr-2 font-medium break-keep">{OP_LABEL[op]}</td>
               <td className="text-muted-foreground py-1.5">提示词 + {OP_REFS[op]}</td>
             </tr>
           ))}

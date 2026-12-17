@@ -12,11 +12,12 @@ import {
   PageHeaderTitle,
 } from "@/components/admin-ui/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import cliDocs from "@/content/cli-docs.md?raw";
+import cliDocs from "@/content/cli-docs.ko.md?raw";
+import original from "@/content/cli-docs.md?url";
 
 /**
  * 命令行文档（/cli/docs 与 /admin/cli/docs）：完整参考，正文由
- * `web/src/content/cli-docs.md` 渲染，改文档只改那份 markdown。
+ * `web/src/content/cli-docs.ko.md` 渲染，改文档只改那份 markdown。
  *
  * 用 react-markdown + remark-gfm 渲染：不渲染原始 HTML，仓库里的 markdown
  * 就算带了标签也不会变成可执行内容；表格（退出码、排障）靠 gfm。
@@ -39,6 +40,13 @@ export default function CLIDocsPage() {
           </p>
         </PageHeaderHeading>
         <PageHeaderActions>
+          <a
+            href={original}
+            download="cli-docs.md"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            중국어 원문 다운로드
+          </a>
           <Link to="/cli" className={buttonVariants({ variant: "outline", size: "sm" })}>
             <ChevronLeft />
             返回指南

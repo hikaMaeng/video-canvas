@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import type { ComponentType } from "react";
 import {
   ArrowDown,
@@ -91,13 +92,13 @@ export function ShotSizeSelect({
   return (
     <Select value={value || null} onValueChange={(v) => v && onChange(v as ShotSize)}>
       <SelectTrigger aria-label="景别" className={TRIGGER_CLASS}>
-        <SelectValue placeholder="景别" />
+        <SelectValue placeholder="景别">{value ? displayLabel(value) : undefined}</SelectValue>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false} align="start" className={CONTENT_CLASS}>
         {SHOT_SIZES.map((size) => (
           <SelectItem key={size} value={size} className={ITEM_CLASS}>
             <FramingIcon size={size} className="text-muted-foreground" />
-            <span className="flex-1">{size}</span>
+            <span className="flex-1">{displayLabel(size)}</span>
             <span className="text-muted-foreground text-xs">{SHOT_SIZE_ABBR[size]}</span>
           </SelectItem>
         ))}
@@ -117,7 +118,7 @@ export function CameraMoveSelect({
   return (
     <Select value={value || null} onValueChange={(v) => v && onChange(v as CameraMove)}>
       <SelectTrigger aria-label="运镜" className={TRIGGER_CLASS}>
-        <SelectValue placeholder="运镜" />
+        <SelectValue placeholder="运镜">{value ? displayLabel(value) : undefined}</SelectValue>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false} align="start" className={CONTENT_CLASS}>
         {CAMERA_MOVES.map((move) => {
@@ -125,7 +126,7 @@ export function CameraMoveSelect({
           return (
             <SelectItem key={move} value={move} className={ITEM_CLASS}>
               <Icon className="text-muted-foreground" />
-              <span className="flex-1">{move}</span>
+              <span className="flex-1">{displayLabel(move)}</span>
             </SelectItem>
           );
         })}

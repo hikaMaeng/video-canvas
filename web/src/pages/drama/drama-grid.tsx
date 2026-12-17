@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { Loader2, MoreHorizontal, Share2, Trash2 } from "lucide-react";
+import { workspaceTitle } from "./workspace/workspace-text";
 import { DramaShareDialog } from "./share-dialog";
 import { openDialog } from "@/store/dialog";
 
@@ -63,6 +64,7 @@ export function DramaCard({
   onTransferred: () => void;
 }) {
   const [confirm, setConfirm] = useState(false);
+  const title = workspaceTitle(drama.title);
   const status = dramaStatusLabel(drama.status, drama.phase);
   return (
     <motion.div
@@ -77,7 +79,7 @@ export function DramaCard({
       <Link
         to={`/drama/${drama.id}`}
         className="focus-visible:ring-ring/60 block rounded-[18px] outline-none focus-visible:ring-3"
-        aria-label={`打开短剧 ${drama.title}`}
+        aria-label={`打开短剧 ${title}`}
       >
         <DramaPoster
           seed={drama.title}
@@ -88,7 +90,7 @@ export function DramaCard({
           )}
         </DramaPoster>
         <div className="px-1 pt-3">
-          <div className="truncate text-[15px] font-medium">{drama.title}</div>
+          <div className="truncate text-[15px] font-medium">{title}</div>
           <div className="text-muted-foreground mt-1 flex items-center gap-1.5 text-[13px]">
             {status.busy ? (
               <Loader2 className="text-status-running size-3 shrink-0 animate-spin" />
@@ -130,7 +132,7 @@ export function DramaCard({
             onClick={() =>
               openDialog(DramaShareDialog, {
                 id: drama.id,
-                title: drama.title,
+                title,
                 transferred: onTransferred,
               })
             }
@@ -148,7 +150,7 @@ export function DramaCard({
       <AlertDialog open={confirm} onOpenChange={setConfirm}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除「{drama.title}」？</AlertDialogTitle>
+            <AlertDialogTitle>删除「{title}」？</AlertDialogTitle>
             <AlertDialogDescription>
               剧本、资产画布和为它创建的角色卡会一起删除，删除后无法恢复。
             </AlertDialogDescription>

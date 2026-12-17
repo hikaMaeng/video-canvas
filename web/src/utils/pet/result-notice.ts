@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import type { TaskView } from "@/api/generation-task/type";
 import { failedBatchMembers, type BackfillEvent } from "@/utils/tasks/backfill";
 import { canceledRefunded, taskKey } from "@/utils/tasks/status";
@@ -72,7 +73,11 @@ export type ResultNotice = {
 };
 
 const failMessage = (view: TaskView) =>
-  view.error_message || (view.status === "expired" ? "生成超时" : "生成失败");
+  view.error_message
+    ? taskFailureText(view.error_message, { refundShown: true })
+    : view.status === "expired"
+      ? "生成超时"
+      : "生成失败";
 
 /**
  * 把一批回填事件变成提醒：
@@ -133,7 +138,7 @@ export function buildResultNotices(
   for (const [nodeId, messages] of Object.entries(failedBatchMembers([...events]))) {
     out.push({
       level: "warning",
-      text: `有 ${messages.length} 张生成失败，积分已退回：${messages[0]}`,
+      text: `有 ${messages.length} 张生成失败，积分已退回：${taskFailureText(messages[0], { refundShown: true })}`,
       id: `batch-failed:${nodeId}:${events.find((e) => e.nodeId === nodeId)?.view.id}`,
       nodeIds: [nodeId],
       petOnly: false,

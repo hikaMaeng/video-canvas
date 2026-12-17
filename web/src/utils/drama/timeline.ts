@@ -10,6 +10,7 @@ import {
   newId,
   normalize,
 } from "@/components/timeline-editor/model";
+import { trackDisplayName } from "@/components/timeline-editor/track-name";
 import type { ClipMedia, EditorClip, EditorTrack } from "@/components/timeline-editor/types";
 import { variantUrl } from "@/utils/canvas/media-lod";
 
@@ -275,7 +276,7 @@ export function composeReason(input: {
   for (const track of input.timeline.tracks) {
     if (track.kind === "main") continue;
     const index = track.clips.findIndex((clip) => media(clip).state === "broken");
-    if (index >= 0) return `「${track.name}」轨第 ${index + 1} 段的素材已失效，请删掉`;
+    if (index >= 0) return `「${trackDisplayName(track)}」轨第 ${index + 1} 段的素材已失效，请删掉`;
   }
   if (!main.some((clip) => media(clip).state === "ready")) {
     return "至少要有一段可用的视频或图片才能合成";

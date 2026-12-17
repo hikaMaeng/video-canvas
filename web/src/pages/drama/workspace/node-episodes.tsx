@@ -8,6 +8,7 @@ import { assetEpisodesOf, episodesLabel, setEpisodes, toggleEpisode } from "@/ut
 import { cn } from "@/lib/utils";
 
 import { useWorkspace } from "./context";
+import { episodeTitle } from "./workspace-text";
 
 /** 类型选项：由节点种类决定能改成什么（角色卡节点只能是角色，图片节点可以是场景 / 道具） */
 function typeChoices(data: CanvasNodeData): { key: string; label: string }[] {
@@ -113,7 +114,7 @@ export function NodeEpisodesButton({ id, data }: { id: string; data: CanvasNodeD
                 type="button"
                 aria-pressed={on}
                 disabled={!classified}
-                title={classified ? ep.title : "先选资产类型"}
+                title={classified ? episodeTitle(ep.no, ep.title) : "先选资产类型"}
                 onClick={() =>
                   updateNodeData(id, setEpisodes(data, toggleEpisode(episodes ?? [], ep.no)))
                 }

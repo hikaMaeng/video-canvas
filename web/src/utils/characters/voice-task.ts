@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import type { TaskView } from "@/api/generation-task/type";
 import type { Capabilities, ModelInfo } from "@/api/model/type";
 import type { CanvasNodeData, NodeCharacter } from "@/types";
@@ -52,7 +53,10 @@ export function voiceTaskView(
     if (audio) return { phase: "done", asset: { id: String(audio.asset_id), url: audio.url! } };
     return { phase: "failed", reason: "没有生成出音频" };
   }
-  return { phase: "failed", reason: view.error_message || "生成失败" };
+  return {
+    phase: "failed",
+    reason: view.error_message ? taskFailureText(view.error_message) : "生成失败",
+  };
 }
 
 /**

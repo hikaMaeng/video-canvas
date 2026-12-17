@@ -1,3 +1,4 @@
+import { storageLabel } from "@/utils/korean";
 import { useAdminConfigChanged } from "@/hooks/use-admin-config-changed";
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -57,8 +58,8 @@ export default function StoragePage() {
       try {
         const result = await checkStorage(storage.id);
         const summary = probeSummary(result);
-        if (result.ok) toast.success(`「${storage.name}」测试通过`);
-        else toast.error(`「${storage.name}」测试未通过：${summary.text}`);
+        if (result.ok) toast.success(`「${storageLabel(storage)}」测试通过`);
+        else toast.error(`「${storageLabel(storage)}」测试未通过：${summary.text}`);
         await reload();
       } catch {
         // 请求失败的全局 toast 已弹，行上的按钮在 finally 里恢复

@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import type { MyPrompt, PromptChoice, PromptSettings, PromptStep } from "@/api/drama/type";
 import { ChipPopover } from "@/components/drama/pickers";
 import { cn } from "@/lib/utils";
+import { displayLabel } from "@/utils/korean";
+import { savedPromptLabel } from "@/utils/drama/source-labels";
 import {
   defaultPromptChoice,
   pickPreset,
@@ -126,12 +128,14 @@ export function PromptRows({
         const label = computed.disabledReason
           ? computed.label
           : preset
-            ? presetLabel + suffix
+            ? displayLabel(presetLabel) + suffix
             : !saved && !ready && picked.source === "builtin"
               ? library.presetStatus === "error"
                 ? "加载失败"
                 : "加载中…"
-              : (keep?.label ?? computed.label);
+              : keep
+                ? savedPromptLabel(keep)
+                : computed.label;
         const flagged = preset ? missing || !!update : keep ? !!keep.missing : computed.missing;
         return (
           <div key={key} className="flex min-h-12 items-center gap-3 px-3">
@@ -179,12 +183,12 @@ export function PromptRows({
                         >
                           <span className="min-w-0">
                             <span className="block truncate">
-                              {item.name}
+                              {displayLabel(item.name)}
                               {item.id === group.default_id ? " · 默认" : ""}
                             </span>
                             {item.description && (
                               <span className="text-muted-foreground block truncate text-xs font-normal">
-                                {item.description}
+                                {displayLabel(item.description)}
                               </span>
                             )}
                             {update && item.id === picked.id && (

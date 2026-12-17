@@ -32,6 +32,7 @@ import {
 } from "@/utils/drama/jobs";
 import type { WorkspaceStage } from "@/utils/drama/stages";
 
+import { workspaceMessage, failureCount } from "./workspace-text";
 import { useWorkspace } from "./context";
 
 /** 取消一条进行中的任务；busy 期间按钮该禁用 */
@@ -279,7 +280,9 @@ function FailedRow({ job }: { job: DramaJob }) {
         </Button>
       </div>
       <div className="text-destructive flex flex-wrap items-center gap-2 pr-2.5 pb-2 pl-9 text-xs">
-        <span className="min-w-0 flex-1">{jobFailureMessage(job)} · 失败不扣积分</span>
+        <span className="min-w-0 flex-1">
+          {workspaceMessage(jobFailureMessage(job))} · 失败不扣积分
+        </span>
         <Button variant="outline" size="xs" disabled={busy} onClick={() => void retry()}>
           <RotateCw />
           重试
@@ -302,7 +305,11 @@ function PlanningRows() {
   const { drama, jobs, refresh } = useWorkspace();
   const [busy, setBusy] = useState(false);
   const now = useNow(drama.phase === "running", PLANNING_TICK);
-  const row = planningRow(drama, jobs, now);
+  const row = planningRow(
+    drama.pauseReason ? { ...drama, pauseReason: workspaceMessage(drama.pauseReason) } : drama,
+    jobs,
+    now,
+  );
   if (!row) return null;
 
   const run = async (task: () => Promise<void>, failure: string) => {
@@ -485,7 +492,7 @@ export function TaskPill({ onGo }: { onGo: (stage: WorkspaceStage, ep?: number) 
           <span className="text-destructive inline-flex items-center gap-1.5">
             {summary.label && <span className="text-muted-foreground">·</span>}
             <span className="bg-destructive size-1.5 rounded-full" />
-            {summary.failed} 个失败
+            {failureCount(summary.failed)}
           </span>
         )}
       </PopoverTrigger>

@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { DramaLayout } from "./drama-layout";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -106,7 +107,7 @@ export function DramaCanvas({
     if (!warning) return true;
     return confirm({
       title: `有 ${warning.segments} 个片段引用了它`,
-      description: `「${warning.names.join("」「")}」被 ${warning.segments} 个片段的提示词引用。删除后这些引用会显示为失效，片段仍可生成，只是这部分只用文字。`,
+      description: `「${warning.names.map((name) => dramaLabel(name)).join("」「")}」被 ${warning.segments} 个片段的提示词引用。删除后这些引用会显示为失效，片段仍可生成，只是这部分只用文字。`,
       confirmLabel: "仍然删除",
       destructive: true,
     });

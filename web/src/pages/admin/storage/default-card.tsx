@@ -1,3 +1,4 @@
+import { storageLabel } from "@/utils/korean";
 import type { StoragePreset, StorageView } from "@/api/admin/storage/type.d";
 import {
   DescriptionDetails,
@@ -36,7 +37,7 @@ export function DefaultStorageCard({
         </span>
         <div className="min-w-0">
           <div className="mt-0.5 flex flex-wrap items-center gap-2 font-medium">
-            {storage.name}
+            {storageLabel(storage)}
             <Tag>{providerLabel(storage.provider, presets)}</Tag>
             {storage.builtin && <Tag>内置</Tag>}
           </div>

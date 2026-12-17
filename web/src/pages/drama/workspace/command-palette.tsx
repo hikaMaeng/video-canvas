@@ -25,6 +25,7 @@ import { useSettingsStore } from "@/store/settings";
 import { jumpStageFor, STAGES, type WorkspaceStage } from "@/utils/drama/stages";
 
 import { useWorkspace } from "./context";
+import { episodeHeading } from "./workspace-text";
 
 const STAGE_ICON: Record<WorkspaceStage, LucideIcon> = {
   overview: LayoutGrid,
@@ -108,10 +109,11 @@ export function CommandPalette({
             {drama.episodes.map((episode) => (
               <CommandItem
                 key={episode.no}
-                value={`分集 第${episode.no}集 ${episode.title}`}
+                value={episodeHeading(episode.no, episode.title)}
                 onSelect={run(() => onGo(jumpStageFor(episode), episode.no))}
               >
-                <Film />第 {episode.no} 集 · {episode.title}
+                <Film />
+                {episodeHeading(episode.no, episode.title)}
               </CommandItem>
             ))}
           </CommandGroup>

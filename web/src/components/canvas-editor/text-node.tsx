@@ -1,3 +1,4 @@
+import { episodePreview } from "@/utils/drama/episode-preview";
 import { useCallback, useContext } from "react";
 import { Position, useReactFlow } from "@xyflow/react";
 
@@ -71,7 +72,7 @@ export function TextCanvasNode({
       >
         <NodeTextBody
           status={status}
-          text={data.text}
+          text={binding?.doc === "episode" ? episodePreview(data.text ?? "") : data.text}
           error={data.error}
           taskRef={data.taskId ? data.errorTaskRef : null}
           icon={PlaceholderIcon ? <PlaceholderIcon className="size-10" /> : null}

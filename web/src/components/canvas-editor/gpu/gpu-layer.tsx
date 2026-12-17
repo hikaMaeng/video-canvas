@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { useEffect, useRef } from "react";
 import { useStoreApi } from "@xyflow/react";
 import { Application, Container, Graphics, GraphicsPath, Text, WebGLRenderer } from "pixi.js";
@@ -243,7 +244,7 @@ function createScenePainter(app: Application, host: HTMLElement, scheduleDraw: (
       if (existing.has(item.id)) continue;
       const hue = item.labelColor;
       const title = new Text({
-        text: item.label,
+        text: dramaLabel(item.label),
         style: {
           fill: paint(hue ? `--group-${hue}` : "--muted-foreground").color,
           fontFamily,

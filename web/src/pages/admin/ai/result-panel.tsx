@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import { useState, useSyncExternalStore } from "react";
 import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -182,7 +183,7 @@ function RunView({ run, repairText }: { run: RunState; repairText: string | null
           title="测试失败"
           action={repairText ? <RepairCopyButton text={repairText} /> : undefined}
         >
-          {view.error_message || "上游没有返回原因"}
+          {view.error_message ? taskFailureText(view.error_message) : "上游没有返回原因"}
         </Notice>
       )}
       {ok && view.outputs && view.outputs.length > 0

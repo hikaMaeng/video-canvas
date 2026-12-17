@@ -1,3 +1,4 @@
+import { taskFailureText } from "@/utils/tasks/failure-text";
 import type { CSSProperties } from "react";
 import { Loader2, RotateCcw, TriangleAlert, X } from "lucide-react";
 
@@ -117,7 +118,9 @@ export function FailedPlaceholder({
       role="alert"
     >
       <TriangleAlert className="size-4 shrink-0" />
-      <p className="line-clamp-3 break-words">{message}</p>
+      <p className="line-clamp-3 break-words">
+        {taskFailureText(message, { refundShown: refunded })}
+      </p>
       {refunded && <p className="text-muted-foreground">积分已退回</p>}
       <TaskIdTag id={taskRef} className="nodrag nowheel" />
       {onRetry && (

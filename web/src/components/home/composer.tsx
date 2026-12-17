@@ -273,7 +273,7 @@ export function Composer({
             title={`预估积分，以实际扣费为准${available === null ? "" : `；可用 ${available}`}`}
             className={cn(
               "mr-1 inline-flex items-center gap-1 text-[13px] tabular-nums",
-              state.tone === "bad" && state.hint?.startsWith("余额")
+              state.tone === "bad" && available !== null && state.creditsTotal > available
                 ? "text-destructive font-medium"
                 : "text-muted-foreground",
             )}

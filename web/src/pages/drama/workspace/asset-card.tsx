@@ -1,6 +1,8 @@
+import { episodePreview } from "@/utils/drama/episode-preview";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { useNodeHistoryStore } from "@/store/node-history";
 import { readOutputs } from "@/utils/canvas/outputs";
+import { workspaceMessage } from "./workspace-text";
 import { SharedAssetDetail } from "./shared-asset-detail";
 import { motion } from "motion/react";
 import {
@@ -51,7 +53,10 @@ function DoneCover({ item }: { item: AssetItem }) {
   if (data.kind === "script") {
     return (
       <div className="text-muted-foreground bg-muted absolute inset-0 overflow-hidden p-3 text-xs leading-5 break-words">
-        {data.text?.slice(0, 160)}
+        {(data.drama?.scriptDocument?.doc === "episode"
+          ? episodePreview(data.text ?? "")
+          : data.text
+        )?.slice(0, 160)}
       </div>
     );
   }
@@ -304,7 +309,9 @@ export function AssetCard({
             <CircleX className="size-5" />
             {item.data.uploaded ? "上传失败" : "生成失败"}
             <span className="text-muted-foreground text-[11px]">
-              {!item.data.uploaded && item.data.error ? item.data.error.slice(0, 24) : "可以重试"}
+              {!item.data.uploaded && item.data.error
+                ? workspaceMessage(item.data.error).slice(0, 24)
+                : "可以重试"}
             </span>
           </EmptyFrame>
         ) : (

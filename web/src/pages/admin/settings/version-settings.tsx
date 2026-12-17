@@ -293,7 +293,9 @@ function VersionCard({
         </div>
         {check?.warning && (
           <Notice tone="warning" title="检查更新失败">
-            {check.warning}
+            {check.warning.startsWith("检查更新失败：无法连接 GitHub")
+              ? "GitHub에 연결할 수 없어 업데이트를 확인하지 못했습니다."
+              : check.warning}
             {check.latest ? "（显示上次结果）" : ""}
           </Notice>
         )}

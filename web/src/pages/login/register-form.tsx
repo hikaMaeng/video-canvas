@@ -6,6 +6,7 @@ import { register, sendRegisterCode } from "@/api/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { errorText } from "@/utils/requests/error-text";
 import { ApiError } from "@/utils/requests/request";
 import { setToken } from "@/utils/storage/token";
 import {
@@ -17,6 +18,7 @@ import {
   nextCountdown,
   validateEmail,
   validateRegisterForm,
+  validateUsername,
   type RegisterErrors,
   type RegisterValues,
 } from "@/utils/auth/register-rules";
@@ -132,12 +134,15 @@ export function RegisterForm({
       setToken(result.token, result.expire_at, result.role);
       onSuccess(becameFirstAdmin(result.role));
     } catch (error) {
-      if (error instanceof ApiError) applyHint(error.code, error.message);
+      if (error instanceof ApiError) applyHint(error.code, errorText(error.code, error.message));
     } finally {
       setLoading(false);
     }
   };
 
+  const usernameError = values.username.includes("@")
+    ? (validateUsername(values.username) ?? undefined)
+    : errors.username;
   const codeButton = codeButtonState({
     remaining,
     sending,
@@ -146,16 +151,17 @@ export function RegisterForm({
 
   return (
     <form className="space-y-3" onSubmit={handleSubmit} noValidate>
-      <Field id="reg-username" label="用户名" icon={UserRound} error={errors.username}>
+      <Field id="reg-username" label="用户名" icon={UserRound} error={usernameError}>
         <Input
           id="reg-username"
           autoComplete="username"
           maxLength={64}
-          placeholder="用户名，3 到 64 个字符"
+          placeholder="用户名，3 到 64 个字符，不含 @"
           value={values.username}
           onChange={(event) => set("username", event.target.value)}
           disabled={loading}
-          aria-invalid={!!errors.username}
+          aria-invalid={!!usernameError}
+          aria-describedby={usernameError ? "reg-username-error" : undefined}
           className={AUTH_INPUT}
         />
       </Field>
@@ -204,7 +210,7 @@ export function RegisterForm({
           id="reg-password"
           autoComplete="new-password"
           maxLength={128}
-          placeholder="密码，至少 8 位"
+          placeholder="注册密码，至少 8 个字符"
           value={values.password}
           onChange={(event) => set("password", event.target.value)}
           disabled={loading}

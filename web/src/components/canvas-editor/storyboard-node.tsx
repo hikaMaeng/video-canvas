@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useEffect, useState, type ReactNode } from "react";
 import { Position, useNodesData, useReactFlow } from "@xyflow/react";
 import { Loader2 } from "lucide-react";
@@ -231,7 +232,9 @@ function StoryboardCardBody({
                   {formatShotNumber(number)}
                 </span>
                 {shot.shot && (
-                  <span className="text-muted-foreground mt-0.5 text-[10px]">{shot.shot}</span>
+                  <span className="text-muted-foreground mt-0.5 text-[10px]">
+                    {displayLabel(shot.shot)}
+                  </span>
                 )}
                 {i === view.thumbs.length - 1 && view.moreThumbs > 0 && (
                   <span className="absolute inset-0 grid place-items-center bg-black/55 text-sm font-semibold text-white">
@@ -249,7 +252,9 @@ function StoryboardCardBody({
                 </span>
                 {(shot.shot || shot.camera) && (
                   <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5">
-                    {[shot.shot, shot.camera].filter(Boolean).join(" / ")}
+                    {[displayLabel(shot.shot), displayLabel(shot.camera)]
+                      .filter(Boolean)
+                      .join(" / ")}
                   </span>
                 )}
                 <span className="min-w-0 flex-1 truncate">{shot.scene}</span>
@@ -259,7 +264,7 @@ function StoryboardCardBody({
               </div>
             ))}
             {view.moreSummary > 0 && (
-              <p className="text-muted-foreground pt-1 text-xs">还有 {view.moreSummary} 镜</p>
+              <p className="text-muted-foreground pt-1 text-xs">외 {view.moreSummary}컷</p>
             )}
           </div>
         </div>

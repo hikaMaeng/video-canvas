@@ -55,7 +55,7 @@ const NAV: NavItem[] = [
   { label: "探索", icon: Compass },
   { label: "资产", icon: FolderOpen, to: "/assets" },
   { label: "短剧工作室", icon: Film, to: "/drama" },
-  { label: "营销工作室", icon: ShoppingBag, to: "/marketing", badge: "New" },
+  { label: "营销工作室", icon: ShoppingBag, to: "/marketing", badge: "신규" },
 ];
 
 /** 每个分组最多列几项 */

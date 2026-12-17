@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useState } from "react";
 import { Reorder, useDragControls } from "motion/react";
 import { GripVertical, Pencil, Plus } from "lucide-react";
@@ -24,7 +25,7 @@ function PresetMedia({
   busy: boolean;
   onEdit: () => void;
 }) {
-  const glyph = Array.from(item.name)[0] ?? "·";
+  const glyph = Array.from(item.is_builtin ? displayLabel(item.name) : item.name)[0] ?? "·";
   return (
     <div className="bg-muted relative aspect-16/10 overflow-hidden">
       <DramaPoster seed={item.key} className="absolute inset-0">
@@ -50,7 +51,7 @@ function PresetMedia({
       {!item.enabled && <div className="bg-background/55 absolute inset-0" />}
       <button
         type="button"
-        aria-label={`编辑${KIND_LABEL[item.kind]} ${item.name}`}
+        aria-label={`编辑${KIND_LABEL[item.kind]} ${item.is_builtin ? displayLabel(item.name) : item.name}`}
         title="编辑"
         disabled={busy}
         onClick={onEdit}
@@ -120,7 +121,7 @@ function PresetCard({
       <div className="flex min-w-0 flex-col gap-1.5 px-3.5 pt-3 pb-2.5">
         <div className="flex items-start justify-between gap-2">
           <p className={cn("truncate text-sm font-semibold", !item.enabled && "opacity-60")}>
-            {item.name}
+            {item.is_builtin ? displayLabel(item.name) : item.name}
           </p>
           <Switch
             size="sm"
@@ -137,7 +138,7 @@ function PresetCard({
         </Tag>
         {item.prompt && (
           <p className="text-muted-foreground line-clamp-2 text-xs leading-relaxed">
-            {item.prompt}
+            {item.is_builtin ? displayLabel(item.prompt) : item.prompt}
           </p>
         )}
       </div>

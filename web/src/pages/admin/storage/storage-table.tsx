@@ -1,3 +1,4 @@
+import { storageLabel } from "@/utils/korean";
 import { Activity, Loader2, Star, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
@@ -159,7 +160,7 @@ function StorageRow({
     <TableRow
       data-storage-id={storage.id}
       tabIndex={openable ? 0 : undefined}
-      aria-label={openable ? `${canWrite ? "编辑" : "查看"} ${storage.name}` : undefined}
+      aria-label={openable ? `${canWrite ? "编辑" : "查看"} ${storageLabel(storage)}` : undefined}
       className={cn(
         "align-top",
         openable &&
@@ -177,7 +178,7 @@ function StorageRow({
     >
       <TableCell className="px-4 py-3 whitespace-normal">
         <div className="flex flex-wrap items-center gap-1.5 font-medium">
-          {storage.name}
+          {storageLabel(storage)}
           {storage.is_default && <Tag tone="info">默认</Tag>}
           {storage.builtin && <Tag>内置</Tag>}
         </div>
@@ -227,7 +228,7 @@ function StorageRow({
               variant="ghost"
               size="xs"
               disabled={busy}
-              aria-label={`测试 ${storage.name}`}
+              aria-label={`测试 ${storageLabel(storage)}`}
               onClick={() => actions.onCheck(storage)}
             >
               {busy ? <Loader2 className="animate-spin" /> : <Activity />}
@@ -238,7 +239,7 @@ function StorageRow({
                 variant="ghost"
                 size="xs"
                 disabled={!!defaultReason}
-                aria-label={`把 ${storage.name} 设为默认`}
+                aria-label={`把 ${storageLabel(storage)} 设为默认`}
                 onClick={() => actions.onSetDefault(storage)}
               >
                 <Star />
@@ -251,7 +252,7 @@ function StorageRow({
                 size="icon-xs"
                 className="text-destructive hover:text-destructive"
                 disabled={!!deleteReason || busy}
-                aria-label={`删除 ${storage.name}`}
+                aria-label={`删除 ${storageLabel(storage)}`}
                 onClick={() => actions.onDelete(storage)}
               >
                 <Trash2 />
@@ -294,7 +295,7 @@ function ProcessingCell({
       <Link
         to="/admin/settings/image-processor"
         className="focus-visible:ring-ring/50 inline-flex rounded-md outline-none focus-visible:ring-2"
-        aria-label={`${storage.name} 的图片处理：${ui.label}，前往图片服务`}
+        aria-label={`${storageLabel(storage)} 的图片处理：${ui.label}，前往图片服务`}
       >
         <Tag tone={ui.tone}>{ui.label}</Tag>
       </Link>

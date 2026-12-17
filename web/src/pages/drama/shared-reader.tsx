@@ -1,5 +1,7 @@
+import { episodePreview } from "@/utils/drama/episode-preview";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { episodeHeading, episodeTitle, workspaceTitle } from "./workspace/workspace-text";
 import { dramaSharing, type SharedView } from "@/api/drama/share";
 import { Button } from "@/components/ui/button";
 
@@ -136,7 +138,7 @@ function ReaderContent({ id }: { id: string }) {
         <>
           <div>
             <span className="text-muted-foreground text-sm">仅可查看</span>
-            <h1 className="text-3xl font-semibold">{view.title}</h1>
+            <h1 className="text-3xl font-semibold">{workspaceTitle(view.title)}</h1>
           </div>
           {[
             ["故事大纲", view.outline],
@@ -165,14 +167,16 @@ function ReaderContent({ id }: { id: string }) {
                 >
                   {view.episodes.map((item) => (
                     <option key={item.no} value={item.no}>
-                      第 {item.no} 集 · {item.title}
+                      {episodeHeading(item.no, item.title)}
                     </option>
                   ))}
                 </select>
               </label>
               <article key={episode.no} className="grid gap-5">
-                <h2 className="text-xl font-medium">{episode.title}</h2>
-                <p className="whitespace-pre-wrap">{episode.script || "本集暂无剧本正文"}</p>
+                <h2 className="text-xl font-medium">{episodeTitle(episode.no, episode.title)}</h2>
+                <p className="whitespace-pre-wrap">
+                  {episodePreview(episode.script || "") || "本集暂无剧本正文"}
+                </p>
                 {episode.final && <SharedMedia drama={id} asset={episode.final} label="播放成片" />}
                 {episode.segments.map((seg, index) => (
                   <section key={index} className="border-border grid gap-3 rounded-lg border p-4">

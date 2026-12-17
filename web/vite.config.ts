@@ -1,3 +1,4 @@
+import { localize } from "./locales/korean.ts";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -8,7 +9,23 @@ const proxyTarget = process.env.VITE_PROXY_TARGET ?? "http://localhost:8080";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    {
+      name: "video-canvas-ko",
+      enforce: "pre",
+      transform(code, id) {
+        const file = path
+          .relative(path.resolve(import.meta.dirname, "src"), id)
+          .split(path.sep)
+          .join("/");
+        if (file.startsWith("..") || !/.+\.tsx?$/.test(file)) return;
+        const localized = localize(code, file);
+        if (localized !== code) return { code: localized, map: null };
+      },
+    },
+    react(),
+    tailwindcss(),
+  ],
   server: {
     proxy: {
       // 开发时 VITE_API_BASE_URL 用相对地址 /api/v1，请求与 WebSocket 都走这条代理，

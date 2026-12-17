@@ -1,3 +1,4 @@
+import { storageLabel } from "@/utils/korean";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -94,7 +95,7 @@ function SecretBody({
       <DialogHeader>
         <DialogTitle>替换凭证</DialogTitle>
         <DialogDescription>
-          存储 <b>{storage.name}</b>
+          存储 <b>{storageLabel(storage)}</b>
         </DialogDescription>
       </DialogHeader>
       <FormField label={meta.keyLabel} htmlFor="storage-new-key" required>

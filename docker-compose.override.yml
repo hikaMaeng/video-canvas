@@ -1,0 +1,71 @@
+name: video-canvas-ko
+services:
+  web:
+    build: ./web
+    image: video-canvas-web-ko:0.8.5
+    pull_policy: never
+    ports: !override
+      - "127.0.0.1:${VC_LOCAL_PORT:-38080}:80"
+  backend:
+    image: ghcr.io/zaylora/video-canvas-backend:0.8.5
+    networks: [default, video_gateway]
+    depends_on:
+      apibond-video:
+        condition: service_healthy
+    environment:
+      # Local Docker only. Both ApiBond relays use the dedicated Fake-IP network.
+      APP_AI_ALLOW_FAKE_IP: "true"
+      APP_SERVER_ALLOWED_ORIGINS: http://127.0.0.1:${VC_LOCAL_PORT:-38080}
+      APP_AGENT_WEB_ENABLED: "false"
+  apibond-agent:
+    image: node:24-alpine
+    restart: unless-stopped
+    networks: [video_gateway]
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./scripts/apibond/agent-relay.mjs:/agent-relay.mjs:ro
+    command: ["node", "/agent-relay.mjs"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8182/health').then(r=>process.exit(r.status===204?0:1))"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+  apibond-video:
+    image: node:24-alpine
+    restart: unless-stopped
+    networks: [video_gateway]
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      VC_APIBOND_TOKEN: ${VC_APIBOND_TOKEN:?VC_APIBOND_TOKEN is required}
+    volumes:
+      - ./scripts/apibond/relay.mjs:/relay.mjs:ro
+    command: ["node", "/relay.mjs"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8181/v1/models').then(r=>process.exit(r.status===401?0:1))"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+  plugin-runner:
+    image: ghcr.io/zaylora/video-canvas-backend:0.8.5
+  agent:
+    image: ghcr.io/zaylora/video-canvas-agent:0.8.5
+
+networks:
+  video_gateway:
+    ipam:
+      config:
+        - subnet: ${VC_APIBOND_SUBNET:-198.19.247.240/29}
+  default:
+    ipam:
+      config:
+        - subnet: ${VC_SUBNET:-10.247.236.0/28}

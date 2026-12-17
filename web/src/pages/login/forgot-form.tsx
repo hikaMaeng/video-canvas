@@ -14,6 +14,7 @@ import {
   validateConfirm,
   validateEmail,
 } from "@/utils/auth/register-rules";
+import { errorText } from "@/utils/requests/error-text";
 import { ApiError } from "@/utils/requests/request";
 
 import { AUTH_ICON, AUTH_INPUT, AUTH_SUBMIT } from "./auth-panel";
@@ -46,8 +47,9 @@ export function ForgotForm({ onDone }: { onDone: () => void }) {
       setError(fallback);
       return;
     }
-    const hint = mapAuthError(caught.code, caught.message);
-    setError(hint?.message || caught.message || fallback);
+    const localized = errorText(caught.code, caught.message);
+    const hint = mapAuthError(caught.code, localized);
+    setError(hint?.message || localized || fallback);
   };
 
   const sendCode = async () => {

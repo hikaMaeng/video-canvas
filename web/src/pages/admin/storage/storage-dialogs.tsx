@@ -1,3 +1,4 @@
+import { storageLabel } from "@/utils/korean";
 import { toast } from "sonner";
 
 import { deleteStorage, getStorageDeleteCheck, setDefaultStorage } from "@/api/admin/storage";
@@ -17,14 +18,14 @@ export function confirmSetDefault(
   onDone: () => void,
 ) {
   return confirm({
-    title: `把「${target.name}」设为默认？`,
+    title: `把「${storageLabel(target)}」设为默认？`,
     confirmLabel: "设为默认",
     description: (
       <>
-        新素材将写入「{target.name}」，
+        新素材将写入「{storageLabel(target)}」，
         {current ? (
           <>
-            「{current.name}」里已有的{" "}
+            「{storageLabel(current)}」里已有的{" "}
             <b className="text-foreground tabular-nums">{formatCount(current.asset_count)}</b>{" "}
             个素材
           </>
@@ -58,7 +59,7 @@ export async function requestDeleteStorage(target: StorageView, onDone: () => vo
   /* 只等预检；确认框打开后就返回，行上的“预检中”状态不用等用户点完 */
   if (!check.deletable) {
     void confirm({
-      title: `无法删除「${target.name}」`,
+      title: `无法删除「${storageLabel(target)}」`,
       destructive: true,
       confirmLabel: "删除",
       blockReason: check.reason || "该存储当前不能删除",
@@ -72,7 +73,7 @@ export async function requestDeleteStorage(target: StorageView, onDone: () => vo
     return;
   }
   void confirm({
-    title: `删除「${target.name}」？`,
+    title: `删除「${storageLabel(target)}」？`,
     destructive: true,
     confirmLabel: "删除",
     description: (
@@ -82,7 +83,7 @@ export async function requestDeleteStorage(target: StorageView, onDone: () => vo
     ),
     onConfirm: async () => {
       await deleteStorage(target.id);
-      toast.success(`已删除「${target.name}」`);
+      toast.success(`已删除「${storageLabel(target)}」`);
       onDone();
     },
   });

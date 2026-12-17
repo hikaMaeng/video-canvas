@@ -1,3 +1,4 @@
+import { displayLabel } from "@/utils/korean";
 import { useState } from "react";
 import { Check, Trash2 } from "lucide-react";
 
@@ -39,7 +40,7 @@ function ReadOnlyHeading({
   return (
     <div data-scene-heading={scene.key} className={ROW}>
       <span className={NO}>{label}</span>
-      {scene.timeLabel && <span>{scene.timeLabel}</span>}
+      {scene.timeLabel && <span>{displayLabel(scene.timeLabel)}</span>}
       {INT_EXT_TEXT[scene.intExt] && <span>{INT_EXT_TEXT[scene.intExt]}</span>}
       {locationName && <span>{locationName}</span>}
       {scene.title && <span className={TITLE}>{scene.title}</span>}
@@ -165,8 +166,8 @@ export function SceneHeading({
       <HeadingMenu
         label="时间"
         value={scene.timeLabel}
-        display={scene.timeLabel}
-        options={TIMES.map((t) => ({ value: t, label: t }))}
+        display={displayLabel(scene.timeLabel)}
+        options={TIMES.map((t) => ({ value: t, label: displayLabel(t) }))}
         onChange={(timeLabel) => onChange({ timeLabel })}
       />
       <HeadingMenu
