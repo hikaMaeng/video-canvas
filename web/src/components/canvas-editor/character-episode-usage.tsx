@@ -1,3 +1,4 @@
+import { episodesLabel } from "@/utils/drama/assets";
 import { useReactFlow } from "@xyflow/react";
 import { CalendarRange } from "lucide-react";
 
@@ -21,11 +22,7 @@ export function CharacterEpisodeUsage({ id, character }: { id: string; character
       return { character: { ...current, episodeUsage: { ...usage, selected } } };
     });
 
-  const source = !episodes.source
-    ? "未记录"
-    : episodes.source.length
-      ? `第 ${episodes.source.join("、")} 集`
-      : "全集";
+  const source = episodes.source ? episodesLabel(episodes.source) : "未记录";
   return (
     <Popover>
       <PopoverTrigger render={<ChromeButton aria-label="出现集数" title="出现集数" />}>
@@ -49,7 +46,7 @@ export function CharacterEpisodeUsage({ id, character }: { id: string; character
                 checked={episodes.selected.includes(episode)}
                 onChange={() => toggle(episode)}
               />
-              第 {episode} 集
+              {episodesLabel([episode])}
             </label>
           ))}
         </fieldset>

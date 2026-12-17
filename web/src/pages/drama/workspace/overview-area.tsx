@@ -1,3 +1,4 @@
+import { dramaLabel } from "@/utils/drama/asset-labels";
 import { episodeTitle, workspaceTitle } from "./workspace-text";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { useMemo, useState } from "react";
@@ -422,7 +423,7 @@ export function OverviewArea({
             >
               <img src={asset.src ?? ""} alt="" className="block h-auto w-full" />
               <span className="font-display absolute bottom-2 left-2.5 text-[13px] font-semibold text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
-                {asset.name}
+                {dramaLabel(asset.name, undefined, asset.type)}
               </span>
             </motion.div>
           ))}

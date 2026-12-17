@@ -87,3 +87,12 @@ test("저장된 프롬프트는 출처만 번역한다", async () => {
   expect(savedPromptLabel({ source: "mine", label: "内置" }, "ko-KR")).toBe("内置");
   expect(savedPromptLabel({ source: "mine", label: "我的 · 标准版" })).toBe("我的 · 标准版");
 });
+
+test("인물 카드와 등장 회차 선택기, 개요 포스터도 한국어 표시 규칙을 사용한다", () => {
+  for (const file of ["character-node", "character-episode-usage"]) {
+    const view = koreanBuild("components/canvas-editor/" + file + ".tsx");
+    expect(view).not.toMatch(/집합|에피소드 수/);
+    expect(view).toContain("등장 회차");
+  }
+  expect(koreanBuild("pages/drama/workspace/overview-area.tsx")).toContain("dramaLabel(asset.name");
+});

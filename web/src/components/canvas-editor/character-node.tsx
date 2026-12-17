@@ -1,3 +1,4 @@
+import { episodesLabel } from "@/utils/drama/assets";
 import { dramaLabel, dramaLook } from "@/utils/drama/asset-labels";
 import { useEffect } from "react";
 import { Position, useReactFlow } from "@xyflow/react";
@@ -485,11 +486,7 @@ function CharacterNodeBody({
         {data.drama && (
           <div className="text-muted-foreground -mt-1.5 px-2.5 pb-2.5 text-[11px]">
             出现集数：
-            {data.drama.episodes === null
-              ? "未分类"
-              : data.drama.episodes.length === 0
-                ? "全集"
-                : `第 ${data.drama.episodes.join("、")} 集`}
+            {episodesLabel(data.drama.episodes)}
           </div>
         )}
       </BaseNodeContent>

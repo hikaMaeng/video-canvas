@@ -248,7 +248,7 @@ export function defaultDramaForNew(data: CanvasNodeData): NodeDrama {
 }
 
 /** 出现集数的展示：未分类 / 全集 / 把连续的集号合并成「第 1–3、5 集」 */
-export function episodesLabel(episodes: readonly number[] | null): string {
+export function episodesLabel(episodes: readonly number[] | null, locale = "zh-CN"): string {
   if (episodes === null) return "未分类";
   if (episodes.length === 0) return "全集";
   const sorted = [...new Set(episodes)].sort((a, b) => a - b);
@@ -265,6 +265,7 @@ export function episodesLabel(episodes: readonly number[] | null): string {
     start = prev = no;
   }
   flush();
+  if (locale === "ko-KR") return parts.map((part) => part + "화").join(", ");
   return `第 ${parts.join("、")} 集`;
 }
 
