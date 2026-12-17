@@ -125,7 +125,7 @@ export function toAssetItems(
     items.push({
       id: node.id,
       type,
-      name: dramaLabel(data.drama?.name?.trim() || data.label, locale),
+      name: dramaLabel(data.drama?.name?.trim() || data.label, locale, type),
       look: dramaLook(data.drama?.look?.trim() ?? "", locale),
       label: data.label,
       episodes: assetEpisodesOf(data),

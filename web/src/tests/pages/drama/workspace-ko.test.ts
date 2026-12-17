@@ -9,6 +9,24 @@ function built(name: string) {
   return localize(readFileSync(join(import.meta.dir, "../../..", path), "utf8"), path);
 }
 
+test("촬영장 진입 안내는 회차 번호를 넣은 한국어 문장으로 표시한다", async () => {
+  const { studioGateTitles } = await import("@/pages/drama/workspace/workspace-text");
+  for (const no of [1, 12, 100]) {
+    expect(studioGateTitles(no, "ko-KR")).toEqual({
+      analyzing: `${no}화의 인물, 장소, 소품을 분석하고 있어요.`,
+      prepare: `먼저 ${no}화의 자료를 분석해 주세요.`,
+      generating: `${no}화 스토리보드를 만들고 있어요.`,
+      empty: `${no}화 스토리보드가 아직 없어요.`,
+    });
+    expect(studioGateTitles(no).analyzing).toBe(`第 ${no} 集的资产还在拆解`);
+  }
+  const studio = built("studio-area.tsx");
+  expect(studio).toContain("studioGateTitles(episode.no)");
+  expect(studio).toContain("분석이 끝나면 스토리보드를 만들 수 있어요.");
+  expect(studio).toContain("분석한 자료가 저장되면 이 회차의 대본이 잠깁니다.");
+  expect(studio).not.toMatch(/에피드|에피소드별 스토리보드 스크립트/);
+});
+
 test("작업실의 서버 기본 제목과 장르는 표시할 때만 번역한다", async () => {
   const { workspaceTitle } = await import("@/pages/drama/workspace/workspace-text");
   expect(workspaceTitle("未命名短剧", "ko-KR")).toBe("제목 없는 숏드라마");

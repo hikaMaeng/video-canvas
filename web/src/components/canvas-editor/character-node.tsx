@@ -1,4 +1,4 @@
-import { dramaLook } from "@/utils/drama/asset-labels";
+import { dramaLabel, dramaLook } from "@/utils/drama/asset-labels";
 import { useEffect } from "react";
 import { Position, useReactFlow } from "@xyflow/react";
 import { toast } from "sonner";
@@ -107,7 +107,10 @@ function SharedCharacterNode({ data }: { data: CanvasNodeData }) {
       <BaseNodeContent>
         <div className="bg-muted relative w-full" style={{ aspectRatio: aspect }}>
           {data.src ? (
-            <CharacterCover src={data.src} name={character.name} />
+            <CharacterCover
+              src={data.src}
+              name={dramaLabel(character.name, undefined, "character")}
+            />
           ) : (
             <p className="text-muted-foreground grid size-full place-items-center text-xs">
               暂无形象
@@ -371,7 +374,10 @@ function CharacterNodeBody({
               retryHint={vm.blockedReason ?? undefined}
             />
           ) : view.phase === "ready" && data.src ? (
-            <CharacterCover src={data.src} name={character.name} />
+            <CharacterCover
+              src={data.src}
+              name={dramaLabel(character.name, undefined, "character")}
+            />
           ) : (
             <div className="bg-muted absolute inset-0 flex flex-col items-center justify-center gap-2 px-6">
               <Button

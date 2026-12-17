@@ -92,7 +92,7 @@ export function SharedNodeDetails({
         {character && (
           <div className="space-y-2">
             <strong>
-              {character.name} · {dramaLook(character.look)}
+              {dramaLabel(character.name, undefined, "character")} · {dramaLook(character.look)}
             </strong>
             <p className="whitespace-pre-wrap">{character.description}</p>
             {character.voicePrompt && (

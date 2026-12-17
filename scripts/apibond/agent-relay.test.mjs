@@ -78,7 +78,15 @@ test("only the backend can stream the local Qwen model without forwarding creden
     assert.equal(system.role, "system", step);
     assert.match(system.content, /한국어/);
     assert.match(system.content, /JSON/);
-    if (step.startsWith("breakdown")) assert.match(system.content, /look/);
+    if (step.startsWith("breakdown")) {
+      assert.match(system.content, /look/);
+      assert.match(system.content, /장소명.*중국어.*섞지/);
+      assert.match(system.content, /기존 자료 이름.*유지/);
+      assert.match(system.content, /장소명.*위치/);
+      assert.match(system.content, /소품명.*한국어/);
+      assert.match(system.content, /인물명.*한 글자/);
+    }
+    if (step === "breakdown_format") assert.match(system.content, /draft_md.*소품.*한국어/);
     assert.deepEqual(original, message);
     const chat = [{ role: "user", content: template }];
     await post({ ...data, messages: chat });

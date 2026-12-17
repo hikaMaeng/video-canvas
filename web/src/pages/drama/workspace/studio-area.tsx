@@ -14,6 +14,7 @@ import { useWorkspace } from "./context";
 import { JobProgressBar, useCancelJob } from "./job-bar";
 import { StoryboardBatchButton } from "./storyboard-batch-dialog";
 import { StoryboardButton, useStoryboardStart } from "./storyboard-start";
+import { studioGateTitles } from "./workspace-text";
 
 /** 前置工序没做完时的引导：一个图标、一句话、一个按钮 */
 function Gate({
@@ -132,15 +133,12 @@ export function StudioArea({
     );
   }
 
+  const titles = studioGateTitles(episode.no);
   if (shared)
     return (
       <Gate
         icon={<Clapperboard />}
-        title={
-          action.kind === "generating"
-            ? `正在生成第 ${episode.no} 集的分镜脚本…`
-            : `第 ${episode.no} 集还没有分镜`
-        }
+        title={action.kind === "generating" ? titles.generating : titles.empty}
       />
     );
   /** 空状态都套上带「批量生成脚本」的工具条 */
@@ -158,11 +156,7 @@ export function StudioArea({
     );
     if (breaking) {
       return frame(
-        <Gate
-          icon={<Lock />}
-          title={`第 ${episode.no} 集的资产还在拆解`}
-          text="拆解完成后才能生成分镜。"
-        >
+        <Gate icon={<Lock />} title={titles.analyzing} text="拆解完成后才能生成分镜。">
           <Button variant="outline" onClick={() => onGo("assets", episode.no)}>
             <Users />
             去资产管理
@@ -174,7 +168,7 @@ export function StudioArea({
     return frame(
       <Gate
         icon={<Lock />}
-        title={`先拆解第 ${episode.no} 集的资产`}
+        title={titles.prepare}
         text={`分镜需要知道这一集出场的角色、场景和道具。${hasScript ? "拆解后这一集的剧本会锁定。" : "这一集的剧本也还没写好。"}`}
       >
         <Button onClick={hasScript ? onBreakdownOpen : () => onGo("script", episode.no)}>
@@ -189,7 +183,7 @@ export function StudioArea({
     return frame(
       <Gate
         icon={<Clapperboard className="animate-pulse motion-reduce:animate-none" />}
-        title={`正在生成第 ${episode.no} 集的分镜脚本…`}
+        title={titles.generating}
       >
         <InlineProgress job={activeStoryboardJob(jobs, episode.no)} />
       </Gate>,
@@ -197,7 +191,7 @@ export function StudioArea({
   }
 
   return frame(
-    <Gate icon={<Clapperboard />} title={`第 ${episode.no} 集还没有分镜`}>
+    <Gate icon={<Clapperboard />} title={titles.empty}>
       <StoryboardButton
         episode={episode}
         label={action.label}

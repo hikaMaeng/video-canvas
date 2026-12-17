@@ -32,7 +32,7 @@ function Chip({ view }: { view: RefView }) {
         )}
       </span>
       <span className={cn("max-w-32 truncate", dead && "line-through")}>
-        {dramaLabel(view.label)}
+        {dramaLabel(view.label, undefined, view.type)}
       </span>
       {view.state === "audio" && (
         <AudioLines className="text-muted-foreground size-3.5" aria-label="参考音频" />
@@ -208,7 +208,11 @@ export function RefsBar() {
             <Fragment key={view.id}>
               <Chip view={view} />
               {view.voice === "used" && voice?.mode === "audio" && voice.src && (
-                <VoiceChip label={dramaLabel(view.label)} name={voice.name} src={voice.src} />
+                <VoiceChip
+                  label={dramaLabel(view.label, undefined, view.type)}
+                  name={voice.name}
+                  src={voice.src}
+                />
               )}
             </Fragment>
           );

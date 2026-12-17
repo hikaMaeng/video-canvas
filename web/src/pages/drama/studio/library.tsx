@@ -86,7 +86,9 @@ function Item({ asset, fade }: { asset: RefAsset; fade: boolean }) {
           <Icon className="size-3.5" />
         )}
       </span>
-      <span className="min-w-0 flex-1 truncate">{dramaLabel(asset.label)}</span>
+      <span className="min-w-0 flex-1 truncate">
+        {dramaLabel(asset.label, undefined, asset.type)}
+      </span>
       {hasVoice(asset) && !invalidVoice && (
         <StatusPill tone="muted" className="h-4 max-w-24 truncate text-[10px]">
           {asset.character?.voice?.name?.trim() || "音色"}

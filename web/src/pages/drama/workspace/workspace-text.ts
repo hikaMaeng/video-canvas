@@ -24,6 +24,23 @@ export function failureCount(count: number, locale = "zh-CN"): string {
   return locale === "ko-KR" ? `실패 ${count}건` : `${count} 个失败`;
 }
 
+/** Keep each sentence intact so the episode number takes its locale's suffix and spacing. */
+export function studioGateTitles(no: number, locale = "zh-CN") {
+  if (locale === "ko-KR")
+    return {
+      analyzing: `${no}화의 인물, 장소, 소품을 분석하고 있어요.`,
+      prepare: `먼저 ${no}화의 자료를 분석해 주세요.`,
+      generating: `${no}화 스토리보드를 만들고 있어요.`,
+      empty: `${no}화 스토리보드가 아직 없어요.`,
+    };
+  return {
+    analyzing: `第 ${no} 集的资产还在拆解`,
+    prepare: `先拆解第 ${no} 集的资产`,
+    generating: `正在生成第 ${no} 集的分镜脚本…`,
+    empty: `第 ${no} 集还没有分镜`,
+  };
+}
+
 /** Keys are literal server diagnostics, including those sent in successful polling responses. */
 const messages: Readonly<Record<string, string>> = {
   服务内部错误: "서버에서 오류가 발생했습니다.",
