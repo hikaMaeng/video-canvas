@@ -1,0 +1,66 @@
+{
+  "key": "apibond-h3-acting",
+  "kind": "video",
+  "label": "MiniMax H3 연기 · ApiBond",
+  "hint": "기준 이미지 1~4장과 연기 음성 한 파일을 함께 사용할 수 있습니다.",
+  "deadline": "1h",
+  "enabled": false,
+  "sort": 29,
+  "channels": [
+    {
+      "channel": "apibond-video",
+      "upstream_model": "unsloth-minimax-h3-ref2va-int8",
+      "protocol": {
+        "plugin": "apibond-h3-ref",
+        "version": "1.0.0",
+        "settings": {}
+      }
+    }
+  ],
+  "capabilities": {
+    "ops": [
+      "omni"
+    ],
+    "refs": {
+      "image": {
+        "on": true,
+        "max": 4,
+        "max_mb": 10
+      },
+      "audio": {
+        "on": true,
+        "max": 1,
+        "max_mb": 10
+      }
+    },
+    "prompt": {
+      "max_length": 4000
+    },
+    "params": {
+      "duration": {
+        "type": "number",
+        "label": "영상 길이",
+        "open": true,
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "default": 8,
+        "unit": "초"
+      },
+      "aspect_ratio": {
+        "type": "enum",
+        "label": "화면 비율",
+        "open": true,
+        "options": [
+          "9:16",
+          "16:9"
+        ],
+        "default": "9:16"
+      }
+    }
+  },
+  "pricing": {
+    "billing": "per_call",
+    "unit": 1
+  }
+}
